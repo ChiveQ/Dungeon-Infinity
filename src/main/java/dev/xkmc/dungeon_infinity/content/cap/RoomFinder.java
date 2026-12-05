@@ -8,6 +8,7 @@ import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.core.SectionPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
@@ -76,7 +77,7 @@ public class RoomFinder {
 	}
 
 	public void find(ServerPlayer sp, MazeHistory data, Type type) {
-		var room = MazeRoomData.get(sp.level(), SectionPos.of(sp.blockPosition()));
+		var room = MazeRoomData.get((ServerLevel) sp.level(), SectionPos.of(sp.blockPosition()));
 		if (room == null) return;
 		var pos = MazePos.map(sp.blockPosition());
 		MazeHistory.Visit visit = data.getOrCreate(pos);

@@ -82,9 +82,9 @@ public class MobRoomHolder {
 	}
 
 	public boolean contains(LivingEntity sp) {
-		var p = sp.position().add(sp.getBbHeight() / 2);
+		var p = sp.position().add(new Vec3(0,sp.getBbHeight() / 2,0)); // 存疑
 		for (var r : list) {
-			var origin = new Vec3(r.getBlockPos());
+			var origin = r.getBlockPos().getCenter();
 			var box = new AABB(origin, origin.add(16, 16, 16));
 			if (box.contains(p)) return true;
 		}
@@ -98,7 +98,7 @@ public class MobRoomHolder {
 
 	public void healAll(ServerLevel level, float rate) {
 		for (var e : list) {
-			var origin = new Vec3(e.getBlockPos());
+			var origin = e.getBlockPos().getCenter();
 			var box = new AABB(origin, origin.add(16, 16, 16));
 			var all = level.getEntitiesOfClass(LivingEntity.class, box);
 			for (var le : all) {
