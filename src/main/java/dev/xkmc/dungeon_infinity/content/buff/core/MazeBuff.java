@@ -6,7 +6,7 @@ import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import dev.xkmc.l2damagetracker.contents.attack.DamageData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.LinkedHashMap;
@@ -14,20 +14,20 @@ import java.util.List;
 
 public class MazeBuff {
 
-	public static final LinkedHashMap<Identifier, MazeBuff> MAP = new LinkedHashMap<>();
+	public static final LinkedHashMap<ResourceLocation, MazeBuff> MAP = new LinkedHashMap<>();
 
 	public static synchronized <T extends MazeBuff> void register(T val) {
 		MAP.put(val.id, val);
 	}
 
-	public static MazeBuff get(Identifier id) {
+	public static MazeBuff get(ResourceLocation id) {
 		return MAP.get(id);
 	}
 
-	public final Identifier id;
+	public final ResourceLocation id;
 	public final int max;
 
-	public MazeBuff(Identifier id, int max) {
+	public MazeBuff(ResourceLocation id, int max) {
 		this.id = id;
 		this.max = max;
 		register(this);
