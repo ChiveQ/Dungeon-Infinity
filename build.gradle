@@ -34,7 +34,7 @@ java {
     withSourcesJar()
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     // Specify the version of NeoForge to use.
@@ -65,7 +65,7 @@ neoForge {
         }
 
         data {
-            clientData()
+            data()
 
             // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
             // gameDirectory = project.file('run-data')
@@ -174,7 +174,7 @@ repositories {
 
     }
     maven { // Registrate
-        url "https://maven.gegy.dev/releases"
+        url "https://maven.ithundxr.dev/snapshots"
         content { includeGroup "com.tterrag.registrate" }
     }
     maven {
@@ -195,7 +195,8 @@ dependencies {
     implementation "dev.xkmc:modulargolems:${modulargolems_ver}"
     implementation "com.tterrag.registrate:Registrate:${registrate_ver}"
 
-    implementation jarJar("dev.xkmc:l2modularblock:${l2modularblock_ver}")
+    implementation jarJar("dev.xkmc:l2modularblocks:${l2modularblocks_ver}")
+    implementation "dev.xkmc:l2library:${l2library_ver}"
 
     implementation "dev.xkmc:golemdungeons:${golemdungeons_ver}"
 
