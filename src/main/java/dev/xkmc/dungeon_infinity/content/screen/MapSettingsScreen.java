@@ -4,9 +4,8 @@ import dev.xkmc.dungeon_infinity.content.map.MapOverlayConfig;
 import dev.xkmc.dungeon_infinity.init.data.DILang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public class MapSettingsScreen extends Screen {
@@ -44,9 +43,9 @@ public class MapSettingsScreen extends Screen {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		int x = (int) event.x();
-		int y = (int) event.y();
+	public boolean mouseClicked(double mx, double my, int button) {
+		int x = (int) mx;
+		int y = (int) my;
 		if (btnDone.contains(x, y)) {
 			Minecraft.getInstance().setScreen(new MazeMapScreen(seed, canUseWaypoint));
 			return true;
@@ -81,14 +80,13 @@ public class MapSettingsScreen extends Screen {
 			MapOverlayConfig.size = Math.max(30, MapOverlayConfig.size - 10);
 			return true;
 		}
-		return super.mouseClicked(event, doubleClick);
+		return super.mouseClicked(mx, my, button);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+	public void render(GuiGraphics g, int mx, int my, float pt) {
 		this.mx = mx;
 		this.my = my;
-		var font = getFont();
 		int w = g.guiWidth();
 		int h = g.guiHeight();
 		int lh = font.lineHeight;
@@ -108,24 +106,24 @@ public class MapSettingsScreen extends Screen {
 		int cy = panelY + 12;
 
 		Component title = DILang.MAP_SETTINGS.get().copy().withStyle(ChatFormatting.BOLD);
-		g.pose().pushMatrix();
+		g.pose().pushPose();
 		float ts = 1.3f;
-		g.pose().translate(w / 2f, cy + ts * font.lineHeight / 2f);
-		g.pose().scale(ts, ts);
-		g.text(font, title, -font.width(title) / 2, (int) (font.lineHeight * (1 - ts) / 2 - font.lineHeight / 2), -1, true);
-		g.pose().popMatrix();
+		g.pose().translate(w / 2f, cy + ts * font.lineHeight / 2f, 0);
+		g.pose().scale(ts, ts, 1.0f);
+		g.drawString(font, title, -font.width(title) / 2, (int) (font.lineHeight * (1 - ts) / 2 - font.lineHeight / 2), -1, true);
+		g.pose().popPose();
 		cy += (int) (ts * font.lineHeight) + 6;
 		g.fill(cx, cy, panelX + panelW - 12, cy + 1, 0xFF4A4A4A);
 		cy += 6;
 
 		int btnX = panelX + panelW - 12 - 60;
 
-		g.text(font, DILang.SCREEN_MAP.get(), cx, cy, -1);
+		g.drawString(font, DILang.SCREEN_MAP.get(), cx, cy, -1);
 		int mode = MapOverlayConfig.screenMapMode;
 		btnScreenMapMode.update(g, true, btnX, cy - 2, font, Component.translatable(MODE_KEYS[mode]), mx, my);
 		cy += lh + 5;
 
-		g.text(font, DILang.FOLLOW_PLAYER.get(), cx, cy, -1);
+		g.drawString(font, DILang.FOLLOW_PLAYER.get(), cx, cy, -1);
 		boolean fp = MapOverlayConfig.followPlayer;
 		if (fp) {
 			btnFollowPlayer.bg(0xFF3D3D3D, 0xFF5A5A5A, 0xFF2A2A2A).border(0xFF5A5A5A, 0xFF7A7A7A, 0xFF3D3D3D);
@@ -136,7 +134,7 @@ public class MapSettingsScreen extends Screen {
 		cy += lh + 10;
 
 		Component posTitle = DILang.POSITION.get();
-		g.text(font, posTitle, cx, cy, -1);
+		g.drawString(font, posTitle, cx, cy, -1);
 		cy += lh + 3;
 
 		int gridSize = Math.min(12, (panelW - 40) / 3);
@@ -162,13 +160,13 @@ public class MapSettingsScreen extends Screen {
 		cy += 3 * (gridSize + gridGap) + 8;
 
 		Component scaleText = DILang.OVERLAY_SCALE.get(Math.round(MapOverlayConfig.scale * 100));
-		g.text(font, scaleText, cx, cy, -1);
+		g.drawString(font, scaleText, cx, cy, -1);
 		btnScaleDown.update(g, true, btnX, cy - 2, font, Component.literal("-"), mx, my);
 		btnScaleUp.update(g, true, btnX + 35, cy - 2, font, Component.literal("+"), mx, my);
 		cy += lh + 5;
 
 		Component sizeText = DILang.OVERLAY_SIZE.get(MapOverlayConfig.size);
-		g.text(font, sizeText, cx, cy, -1);
+		g.drawString(font, sizeText, cx, cy, -1);
 		btnSizeDown.update(g, true, btnX, cy - 2, font, Component.literal("-"), mx, my);
 		btnSizeUp.update(g, true, btnX + 35, cy - 2, font, Component.literal("+"), mx, my);
 

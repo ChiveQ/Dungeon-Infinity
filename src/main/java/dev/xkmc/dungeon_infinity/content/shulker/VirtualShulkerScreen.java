@@ -1,8 +1,7 @@
 package dev.xkmc.dungeon_infinity.content.shulker;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,15 +11,16 @@ public class VirtualShulkerScreen extends AbstractContainerScreen<VirtualShulker
 	private static final ResourceLocation CONTAINER_TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/container/shulker_box.png");
 
 	public VirtualShulkerScreen(VirtualShulkerMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title, 176, 167);
+		super(menu, inventory, title);
+		this.imageWidth = 176;
+		this.imageHeight = 167;
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
+	protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
 		int xo = (this.width - this.imageWidth) / 2;
 		int yo = (this.height - this.imageHeight) / 2;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_TEXTURE, xo, yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+		graphics.blit(CONTAINER_TEXTURE, xo, yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 	}
 
 }

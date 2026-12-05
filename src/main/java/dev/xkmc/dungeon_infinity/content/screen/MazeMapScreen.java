@@ -15,14 +15,11 @@ import dev.xkmc.dungeon_infinity.init.data.DILang;
 import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
-
-import java.util.List;
 
 public class MazeMapScreen extends Screen implements MapUI {
 
@@ -68,9 +65,9 @@ public class MazeMapScreen extends Screen implements MapUI {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		int x0 = width / 2, y0 = height / 2;
 		float rate = Math.min(x0 / 64f, y0 / 64f) / 1.5f;
 		int cmx = (int) (((mx - x0) / rate + 63) / 5);
@@ -137,14 +134,14 @@ public class MazeMapScreen extends Screen implements MapUI {
 				return true;
 			}
 		}
-		return super.mouseClicked(event, doubleClick);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 
 	int cmx, cmz, mx, my;
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
-		super.extractRenderState(g, mx, my, pt);
+	public void render(GuiGraphics g, int mx, int my, float pt) {
+		super.render(g, mx, my, pt);
 		Player player = Minecraft.getInstance().player;
 		if (player == null) return;
 		var pos = MazePos.map(player.blockPosition());
@@ -169,8 +166,8 @@ public class MazeMapScreen extends Screen implements MapUI {
 		g.fill(mapRight - 1, mapTop, mapRight, mapBottom, 0xFF2A2A2A);
 
 		renderMap(player, g, seed, pos, x0, y0, rate, diffY == 0);
-		extractLegend(player, g, x0, y0, rate, pos);
-		extractBuff(player, g, x0, y0, rate);
+		renderLegend(player, g, x0, y0, rate, pos);
+		renderBuff(player, g, x0, y0, rate);
 
 		Component configText = DILang.MAP_SETTINGS.get();
 		int cfgW = configBtn.visualWidth(font, configText);
@@ -179,10 +176,9 @@ public class MazeMapScreen extends Screen implements MapUI {
 		configBtn.update(g, true, cfgX, cfgY - 3, font, configText, mx, my);
 	}
 
-	public void extractLegend(Player player, GuiGraphicsExtractor g, int x0, int y0, float rate, MazePos pos) {
+	public void renderLegend(Player player, GuiGraphics g, int x0, int y0, float rate, MazePos pos) {
 		int x1 = (int) (x0 + rate * 64);
 		int y1 = (int) (y0 - rate * 64);
-		var font = getFont();
 		int lh = font.lineHeight;
 		int h = lh + 3;
 		int panelW = 110;
@@ -202,11 +198,11 @@ public class MazeMapScreen extends Screen implements MapUI {
 
 		Component infoTitle = DILang.INFO_TITLE.get().copy().withStyle(ChatFormatting.BOLD);
 		float ts = Math.min(1.1f, (panelW - 16) / (float) font.width(infoTitle));
-		g.pose().pushMatrix();
-		g.pose().translate(centerX, cy + font.lineHeight * (1 - ts) / 2);
-		g.pose().scale(ts, ts);
-		g.text(font, infoTitle, -font.width(infoTitle) / 2, 0, -1, true);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(centerX, cy + font.lineHeight * (1 - ts) / 2, 0);
+		g.pose().scale(ts, ts,1.0f);
+		g.drawString(font, infoTitle, -font.width(infoTitle) / 2, 0, -1, true);
+		g.pose().popPose();
 		cy += (int) (ts * h);
 		g.fill(cx, cy, panelX + panelW - 8, cy + 1, 0xFF4A4A4A);
 		cy += 4;
@@ -217,7 +213,7 @@ public class MazeMapScreen extends Screen implements MapUI {
 		int mw = font.width(mag);
 
 		Component depthText = DILang.DEPTH.get(16 - pos.y());
-		g.text(font, depthText, cx, cy, -1);
+		g.drawString(font, depthText, cx, cy, -1);
 
 		int maxDepthW = font.width(DILang.DEPTH.get(16));
 		depthLabel.set(cx - 4, cy - 1, maxDepthW + 8, lh + 2);
@@ -239,7 +235,7 @@ public class MazeMapScreen extends Screen implements MapUI {
 		cy += h;
 		int finderCount = findable ? data.finder.finder : -1;
 		Component finderText = DILang.FINDER.get(Math.max(0, finderCount));
-		g.text(font, finderText, cx, cy, finderCount >= 0 ? -1 : 0xFF606060);
+		g.drawString(font, finderText, cx, cy, finderCount >= 0 ? -1 : 0xFF606060);
 
 		cy += h + 3;
 
@@ -257,25 +253,24 @@ public class MazeMapScreen extends Screen implements MapUI {
 		for (RoomTypeInfo info : ROOM_TYPES) {
 			boolean hasMag = findable && info.finderIndex >= 0;
 			int magX = hasMag ? panelX + panelW - 12 - mw : 0;
-			g.pose().pushMatrix();
-			g.pose().translate(cx, cy + font.lineHeight * (1 - roomScale) / 2);
-			g.pose().scale(roomScale, roomScale);
-			g.text(font, info.name, 0, 0, info.color);
-			g.pose().popMatrix();
+			g.pose().pushPose();
+			g.pose().translate(cx, cy + font.lineHeight * (1 - roomScale) / 2, 0);
+			g.pose().scale(roomScale, roomScale, 1.0f);
+			g.drawString(font, info.name, 0, 0, info.color);
+			g.pose().popPose();
 			if (hasMag) {
 				TextButton btn = findBtns[info.finderIndex];
 				btn.update(g, true, magX - 4, cy - 1, font, mag, mx, my);
 				if (btn.contains(mx, my)) {
-					g.setComponentTooltipForNextFrame(font, List.of(DILang.SEARCH.get()), mx, my);
+					g.renderTooltip(font, DILang.SEARCH.get(), mx, my);
 				}
 			}
 			cy += h;
 		}
 	}
 
-	public void extractBuff(Player player, GuiGraphicsExtractor g, int x0, int y0, float rate) {
+	public void renderBuff(Player player, GuiGraphics g, int x0, int y0, float rate) {
 		int x1 = (int) (x0 - rate * 64);
-		var font = getFont();
 		int lh = font.lineHeight;
 		int h = lh + 3;
 
@@ -296,11 +291,11 @@ public class MazeMapScreen extends Screen implements MapUI {
 
 		Component buffTitle = DILang.BUFF_TITLE.get().copy().withStyle(ChatFormatting.BOLD);
 		float ts = Math.min(1.1f, (panelW - 16) / (float) font.width(buffTitle));
-		g.pose().pushMatrix();
-		g.pose().translate(centerX, cy + font.lineHeight * (1 - ts) / 2);
-		g.pose().scale(ts, ts);
-		g.text(font, buffTitle, -font.width(buffTitle) / 2, 0, -1, true);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(centerX, cy + font.lineHeight * (1 - ts) / 2, 0);
+		g.pose().scale(ts, ts, 1.0f);
+		g.drawString(font, buffTitle, -font.width(buffTitle) / 2, 0, -1, true);
+		g.pose().popPose();
 		cy += (int) (ts * h);
 		g.fill(cx, cy, panelX + panelW - 8, cy + 1, 0xFF4A4A4A);
 		cy += 4;
@@ -325,23 +320,23 @@ public class MazeMapScreen extends Screen implements MapUI {
 			int w = Math.min(font.width(title), maxW);
 			renderFitText(g, title, cx, cy, maxW, 0xFFFFAA00);
 			if (cx <= mx && mx <= cx + w && cy <= my && my <= cy + h) {
-				g.setComponentTooltipForNextFrame(font, buff.getDetail(e.getValue()), mx, my);
+				g.renderTooltip(font, buff.getDetail(e.getValue()).getFirst(), mx, my); // TODO 确认效果
 			}
 			cy += h;
 		}
 	}
 
-	private void renderFitText(GuiGraphicsExtractor g, Component text, float x, float y, float maxW, int color) {
+	private void renderFitText(GuiGraphics g, Component text, float x, float y, float maxW, int color) {
 		float tw = font.width(text);
 		float scale = Math.min(1f, maxW / tw);
-		g.pose().pushMatrix();
-		g.pose().translate(x, y + font.lineHeight * (1 - scale) / 2);
-		g.pose().scale(scale, scale);
-		g.text(font, text, 0, 0, color);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(x, y + font.lineHeight * (1 - scale) / 2, 0);
+		g.pose().scale(scale, scale, 1.0f);
+		g.drawString(font, text, 0, 0, color);
+		g.pose().popPose();
 	}
 
-	public void renderWaypoints(GuiGraphicsExtractor g, MazeHistory.Visit visit) {
+	public void renderWaypoints(GuiGraphics g, MazeHistory.Visit visit) {
 		boolean hoverWaypoint = false;
 		for (int wp : visit.getAllWaypoints()) {
 			int x = wp / 400 % 400;
@@ -349,17 +344,17 @@ public class MazeMapScreen extends Screen implements MapUI {
 			x = x / 16 * 16 + 8;
 			z = z / 16 * 16 + 8;
 			int col = MazeMapColors.P;
-			g.pose().pushMatrix();
-			g.pose().translate(x / 16f * 5f, z / 16f * 5f);
+			g.pose().pushPose();
+			g.pose().translate(x / 16f * 5f, z / 16f * 5f,0);
 			if (x / 16 == cmx && z / 16 == cmz && canUseWaypoint) {
-				g.pose().scale(2, 2);
+				g.pose().scale(2, 2,1.0f);
 				hoverWaypoint = true;
 			}
-			g.submitGuiElementRenderState(Waypoint.of(g, 1, col));
-			g.pose().popMatrix();
+			drawWaypointMark(g, col);
+			g.pose().popPose();
 		}
 		if (hoverWaypoint) {
-			g.setComponentTooltipForNextFrame(getFont(), List.of(DILang.WAYPOINT.get()), mx, my);
+			g.renderTooltip(font, DILang.WAYPOINT.get(), mx, my);
 		}
 	}
 

@@ -7,9 +7,8 @@ import dev.xkmc.dungeon_infinity.init.data.DILang;
 import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Player;
@@ -30,21 +29,19 @@ public class BuffSelScreen extends Screen {
 		confirm = new TextButton().pad(10, 5).fixedWidth(80);
 	}
 
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	@Override
+	public boolean mouseClicked(double x, double y, int button) {
 		Player player = Minecraft.getInstance().player;
 		if (player == null) return false;
 		var data = DIMeta.HISTORY.type().getOrCreate(player).buff;
 
-		double mx = event.x();
-		double my = event.y();
-
-		if (reroll.contains(mx, my)) {
+        if (reroll.contains(x, y)) {
 			data.reroll();
 			DungeonInfinity.HANDLER.toServer(new RerollBuffToServer(1));
 			sel = -1;
 			return true;
 		}
-		if (sel >= 0 && confirm.contains(mx, my)) {
+		if (sel >= 0 && confirm.contains(x, y)) {
 			if (large) data.largeBuff--;
 			else data.smallBuff--;
 			DungeonInfinity.HANDLER.toServer(new SelectBuffToServer(large, sel));
@@ -62,16 +59,17 @@ public class BuffSelScreen extends Screen {
 		for (int i = 0; i < n; i++) {
 			int yi = (h - ph) / 2;
 			int xi = x0 + (pw + margin) * i;
-			boolean hover = mx >= xi && mx <= xi + pw && my >= yi && my <= yi + ph;
+			boolean hover = x >= xi && x <= xi + pw && y >= yi && y <= yi + ph;
 			if (hover) {
 				sel = i;
 				return true;
 			}
 		}
-		return super.mouseClicked(event, doubleClick);
+		return super.mouseClicked(x, y,button);
 	}
 
-	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+	@Override
+	public void render(GuiGraphics g, int mx, int my, float pt) {
 		Player player = Minecraft.getInstance().player;
 		if (player == null) return;
 		var data = DIMeta.HISTORY.type().getOrCreate(player).buff;
@@ -99,11 +97,11 @@ public class BuffSelScreen extends Screen {
 		g.fill(px1 - 1, py0, px1, py1, 0xFF2A2A2A);
 
 		Component screenTitle = DILang.SELECT_TITLE.get().copy().withStyle(ChatFormatting.BOLD);
-		g.pose().pushMatrix();
-		g.pose().translate(w / 2f, y0 / 2f);
-		g.pose().scale(titleScale, titleScale);
-		g.text(font, screenTitle, -font.width(screenTitle) / 2, (int) (font.lineHeight * (1 - titleScale) / 2), -1, true);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(w / 2f, y0 / 2f, 0);
+		g.pose().scale(titleScale, titleScale, 1.0f);
+		g.drawString(font, screenTitle, -font.width(screenTitle) / 2, (int) (font.lineHeight * (1 - titleScale) / 2), -1, true);
+		g.pose().popPose();
 
 		int cardRight = x0 + pw * n + margin * (n - 1);
 		int cardCenterX = (x0 + cardRight) / 2;
@@ -149,25 +147,25 @@ public class BuffSelScreen extends Screen {
 		}
 	}
 
-	private float textCenter(GuiGraphicsExtractor g, Component comp, float x, float y, float rate, int col) {
-		g.pose().pushMatrix();
-		g.pose().translate(x, y);
-		g.pose().scale(rate, rate);
-		g.text(font, comp, -font.width(comp) / 2, (int) (font.lineHeight * (1 - rate) / 2), -1);
-		g.pose().popMatrix();
+	private float textCenter(GuiGraphics g, Component comp, float x, float y, float rate, int col) {
+		g.pose().pushPose();
+		g.pose().translate(x, y,0);
+		g.pose().scale(rate, rate, 1.0f);
+		g.drawString(font, comp, -font.width(comp) / 2, (int) (font.lineHeight * (1 - rate) / 2), -1);
+		g.pose().popPose();
 		return y + rate * font.lineHeight;
 	}
 
-	private float textLeft(GuiGraphicsExtractor g, FormattedCharSequence comp, float x, float y, float rate, int col) {
-		g.pose().pushMatrix();
-		g.pose().translate(x, y);
-		g.pose().scale(rate, rate);
-		g.text(font, comp, 0, (int) (font.lineHeight * (1 - rate) / 2), -1);
-		g.pose().popMatrix();
+	private float textLeft(GuiGraphics g, FormattedCharSequence comp, float x, float y, float rate, int col) {
+		g.pose().pushPose();
+		g.pose().translate(x, y,0);
+		g.pose().scale(rate, rate, 1.0f);
+		g.drawString(font, comp, 0, (int) (font.lineHeight * (1 - rate) / 2), -1);
+		g.pose().popPose();
 		return y + rate * font.lineHeight;
 	}
 
-	private float renderText(GuiGraphicsExtractor g, Component comp, int x, float y, float rate, int maxW) {
+	private float renderText(GuiGraphics g, Component comp, int x, float y, float rate, int maxW) {
 		var list = font.split(comp, (int) ((maxW - 10) / rate));
 		for (FormattedCharSequence formattedCharSequence : list) {
 			y = textLeft(g, formattedCharSequence, x + 5, y, rate, -1);

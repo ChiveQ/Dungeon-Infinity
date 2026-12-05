@@ -1,7 +1,7 @@
 package dev.xkmc.dungeon_infinity.content.screen;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 public class TextButton {
@@ -81,7 +81,7 @@ public class TextButton {
 		return enabled && mx >= x && my >= y && mx <= x + w && my <= y + h;
 	}
 
-	public void update(GuiGraphicsExtractor g, boolean enable, int bx, int by, Font font, Component s, int mx, int my) {
+	public void update(GuiGraphics g, boolean enable, int bx, int by, Font font, Component s, int mx, int my) {
 		int tw = font.width(s);
 		int scaledTw = (int) (tw * scale);
 		int bw = fixed ? fixedW : scaledTw + padX * 2;
@@ -96,11 +96,11 @@ public class TextButton {
 			g.fill(bx, by + bh - 1, bx + bw, by + bh, borderBottom);
 			g.fill(bx, by, bx + 1, by + bh, borderDisabled);
 			g.fill(bx + bw - 1, by, bx + bw, by + bh, borderRight);
-			g.pose().pushMatrix();
-			g.pose().translate(tx, ty);
-			g.pose().scale(scale, scale);
-			g.text(font, s, 0, 0, textDisabled);
-			g.pose().popMatrix();
+			g.pose().pushPose();
+			g.pose().translate(tx, ty,0);
+			g.pose().scale(scale, scale, 1.0f);
+			g.drawString(font, s, 0, 0, textDisabled);
+			g.pose().popPose();
 			return;
 		}
 		boolean hover = contains(mx, my);
@@ -113,10 +113,10 @@ public class TextButton {
 		g.fill(bx, by + bh - 1, bx + bw, by + bh, borderBottom);
 		g.fill(bx, by, bx + 1, by + bh, lb);
 		g.fill(bx + bw - 1, by, bx + bw, by + bh, borderRight);
-		g.pose().pushMatrix();
-		g.pose().translate(tx, ty);
-		g.pose().scale(scale, scale);
-		g.text(font, s, 0, 0, tc);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(tx, ty ,0);
+		g.pose().scale(scale, scale , 1.0f);
+		g.drawString(font, s, 0, 0, tc);
+		g.pose().popPose();
 	}
 }

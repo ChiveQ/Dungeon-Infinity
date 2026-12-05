@@ -8,7 +8,7 @@ import dev.xkmc.l2itemselector.wheel.WheelContext;
 import dev.xkmc.l2itemselector.wheel.WheelKeyHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.FormattedCharSequence;
@@ -50,7 +50,7 @@ public record TypeSelWheel(MerchantBlockEntity be) implements PersistentWheel<Ty
 	}
 
 	@Override
-	public void renderImpl(GuiGraphicsExtractor g, Player player, List<Entry> list, WheelContext ctx) {
+	public void renderImpl(GuiGraphics g, Player player, List<Entry> list, WheelContext ctx) {
 		PersistentWheel.super.renderImpl(g, player, list, ctx);
 		int index = ctx.hover() >= 0 ? ctx.hover() : ctx.sel();
 		if (index < 0) {
@@ -62,20 +62,20 @@ public record TypeSelWheel(MerchantBlockEntity be) implements PersistentWheel<Ty
 			int y0 = g.guiHeight() / 2;
 			float r = Math.min((float) x0 / 1.5F, (float) y0) / 1.5F;
 			float s = r * 0.02F;
-			g.pose().pushMatrix();
-			g.pose().translate((float) x0, (float) y0);
-			g.pose().scale(s, s);
-			g.pose().translate(0.0F, -8.0F);
+			g.pose().pushPose();
+			g.pose().translate((float) x0, (float) y0,0);
+			g.pose().scale(s, s,1.0f);
+			g.pose().translate(0.0F, -8.0F,0);
 			var entry = list.get(index);
-			g.item(entry.stack(), -8, -16);
-			g.itemDecorations(Minecraft.getInstance().font, entry.stack(), -8, -16);
-			g.pose().popMatrix();
+			g.renderItem(entry.stack(), -8, -16);
+			g.renderItemDecorations(Minecraft.getInstance().font, entry.stack(), -8, -16);
+			g.pose().popPose();
 			MutableComponent text = Component.translatable(DungeonInfinity.MODID + ".merchant." + entry.key);
 			Font font = Minecraft.getInstance().font;
 			int y = (int) ((float) y0 + s * 3.0F);
 
 			for (FormattedCharSequence line : font.split(text, (int) r)) {
-				g.text(font, line, x0 - font.width(line) / 2, y, -1, true);
+				g.drawString(font, line, x0 - font.width(line) / 2, y, -1, true);
 				Objects.requireNonNull(font);
 				y += 9 + 1;
 			}
@@ -84,23 +84,23 @@ public record TypeSelWheel(MerchantBlockEntity be) implements PersistentWheel<Ty
 	}
 
 	@Override
-	public void renderIcon(GuiGraphicsExtractor guiGraphicsExtractor, int i, int i1, boolean b, float v, boolean b1) {
+	public void renderIcon(GuiGraphics guiGraphicsExtractor, int i, int i1, boolean b, float v, boolean b1) {
 
 	}
 
 	public record Entry(String key, ItemStack stack) implements WheelAdaptor.Entry {
 
-		public void render(GuiGraphicsExtractor g, float x0, float y0, float ai, float r0, float r, float da, boolean sel) {
+		public void render(GuiGraphics g, float x0, float y0, float ai, float r0, float r, float da, boolean sel) {
 			float s = sel ? 1.1F : 1.0F;
 			s *= Math.min(r * 0.015F, da * r0 / 16.0F);
 			float dx = x0 + Mth.cos(ai) * r0;
 			float dy = y0 + Mth.sin(ai) * r0;
-			g.pose().pushMatrix();
-			g.pose().translate(dx, dy);
-			g.pose().scale(s, s);
-			g.item(this.stack, -8, -8);
-			g.itemDecorations(Minecraft.getInstance().font, this.stack, -8, -8);
-			g.pose().popMatrix();
+			g.pose().pushPose();
+			g.pose().translate(dx, dy,0);
+			g.pose().scale(s, s,1.0f);
+			g.renderItem(this.stack, -8, -8);
+			g.renderItemDecorations(Minecraft.getInstance().font, this.stack, -8, -8);
+			g.pose().popPose();
 		}
 
 	}

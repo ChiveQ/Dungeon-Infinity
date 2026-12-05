@@ -7,16 +7,15 @@ import dev.xkmc.dungeon_infinity.init.reg.DIItems;
 import dev.xkmc.l2core.util.TooltipHelper;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
 
-public class MapOverlay implements GuiLayer, MapUI {
+public class MapOverlay implements LayeredDraw.Layer, MapUI {
 
 	@Override
-	public void render(GuiGraphicsExtractor g, DeltaTracker pt) {
+	public void render(GuiGraphics g, DeltaTracker pt) {
 		var player = Minecraft.getInstance().player;
 		if (player == null) return;
 		if (!MazeHistory.inMazeDim(player)) return;
@@ -96,11 +95,11 @@ public class MapOverlay implements GuiLayer, MapUI {
 	}
 
 	@Override
-	public void doCustomTransform(GuiGraphicsExtractor g, MazePos pos) {
-		g.pose().translate(63 - pos.px() / 16f * 5f, 63 - pos.pz() / 16f * 5f);
+	public void doCustomTransform(GuiGraphics g, MazePos pos) {
+		g.pose().translate(63 - pos.px() / 16f * 5f, 63 - pos.pz() / 16f * 5f, 0);
 	}
 
-	private void renderFullMap(Player player, GuiGraphicsExtractor g, long seed, MazePos pos, float x0, float y0, float rate) {
+	private void renderFullMap(Player player, GuiGraphics g, long seed, MazePos pos, float x0, float y0, float rate) {
 		var tex = MazeMapTextureManager.get().getDetail(seed, pos);
 		var path = MazeMapTextureManager.get().getPath(seed, pos);
 		var fog = MazeMapTextureManager.get().getFog(seed, pos);
@@ -108,19 +107,19 @@ public class MapOverlay implements GuiLayer, MapUI {
 		tex.update(visit);
 		path.update(visit);
 		fog.update(visit);
-		g.pose().pushMatrix();
-		g.pose().translate(x0, y0);
-		g.pose().scale(rate, rate);
-		g.pose().translate(-63, -63);
-		g.blit(RenderPipelines.GUI_TEXTURED, tex.id, 0, 0, 0, 0, 125, 125, 128, 128);
-		g.blit(RenderPipelines.GUI_TEXTURED, path.id, 0, 0, 0, 0, 125, 125, 128, 128);
-		g.pose().pushMatrix();
-		g.pose().scale(5, 5);
-		if (!player.isCreative() || !TooltipHelper.hasShiftDown())
-			g.blit(RenderPipelines.GUI_TEXTURED, fog.id, 0, 0, 0, 0, 25, 25, 32, 32);
-		g.pose().popMatrix();
+		g.pose().pushPose();
+		g.pose().translate(x0, y0, 0);
+		g.pose().scale(rate, rate, 1.0f);
+		g.pose().translate(-63, -63, 0);
+		g.blit(tex.id, 0, 0, 0, 0.0F, 0.0F, 125, 125, 128, 128);
+		g.blit(path.id, 0, 0, 0, 0.0F, 0.0F, 125, 125, 128, 128);
+		g.pose().pushPose();
+		g.pose().scale(5, 5, 1);
+		if (!player.isCreative() || !player.isShiftKeyDown())
+			g.blit(fog.id, 0, 0, 0, 0.0F, 0.0F, 25, 25, 32, 32);
+		g.pose().popPose();
 		renderPlayer(player, g, pos);
 		renderWaypoints(g, visit);
-		g.pose().popMatrix();
+		g.pose().popPose();
 	}
 }

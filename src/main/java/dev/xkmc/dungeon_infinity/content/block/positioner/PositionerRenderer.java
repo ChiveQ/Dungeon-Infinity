@@ -1,74 +1,64 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by Fernflower decompiler)
-//
-
 package dev.xkmc.dungeon_infinity.content.block.positioner;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.xkmc.modulargolems.content.client.outline.BlockOutliner;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
-import org.jetbrains.annotations.Nullable;
 
-public class PositionerRenderer implements BlockEntityRenderer<PositionerBlockEntity, PositionerRenderState> {
+public class PositionerRenderer implements BlockEntityRenderer<PositionerBlockEntity> {
 
-	public PositionerRenderer(BlockEntityRendererProvider.Context context) {
-	}
+	private static final float RED = 127 / 255f;
+	private static final float GREEN = 205 / 255f;
+	private static final float BLUE = 224 / 255f;
 
-	public boolean shouldRenderOffScreen() {
+	public PositionerRenderer(BlockEntityRendererProvider.Context context) {}
+
+	@Override
+	public boolean shouldRenderOffScreen(PositionerBlockEntity blockEntity) {
 		return true;
 	}
 
+	@Override
 	public AABB getRenderBoundingBox(PositionerBlockEntity blockEntity) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		return player != null && player.getAbilities().instabuild ? (new AABB(blockEntity.getBlockPos())).inflate((double) 48.0F) : new AABB(blockEntity.getBlockPos());
+		return player != null && player.getAbilities().instabuild
+				? new AABB(blockEntity.getBlockPos()).inflate(48.0)
+				: new AABB(blockEntity.getBlockPos());
 	}
 
+	@Override
 	public int getViewDistance() {
 		return 48;
 	}
 
-	public boolean shouldRender(PositionerBlockEntity be, Vec3 pos) {
+	@Override
+	public boolean shouldRender(PositionerBlockEntity blockEntity, Vec3 cameraPos) {
 		LocalPlayer player = Minecraft.getInstance().player;
-		return player != null && player.getAbilities().instabuild && BlockEntityRenderer.super.shouldRender(be, pos);
+		return player != null && player.getAbilities().instabuild
+				&& BlockEntityRenderer.super.shouldRender(blockEntity, cameraPos);
 	}
 
-	public PositionerRenderState createRenderState() {
-		return new PositionerRenderState();
-	}
+	@Override
+	public void render(PositionerBlockEntity blockEntity, float partialTick, PoseStack poseStack,
+			MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null || !player.getAbilities().instabuild) return;
 
-	public void extractRenderState(PositionerBlockEntity be, PositionerRenderState state, float pt, Vec3 cam, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
-		BlockEntityRenderer.super.extractRenderState(be, state, pt, cam, breakProgress);
-		state.targets = be.getTargets();
-	}
-
-	public void submit(PositionerRenderState be, PoseStack pose, SubmitNodeCollector col, CameraRenderState cam) {
-		col.submitCustomGeometry(pose, RenderTypes.lines(), (p, vc) -> this.render(be, p, vc));
-	}
-
-	private void render(PositionerRenderState be, PoseStack.Pose pose, VertexConsumer vc) {
-		Vector3f zero = Vec3.atLowerCornerOf(be.blockPos).toVector3f();
-
-		for (BlockPos e : be.targets) {
-			AABB aabb = new AABB((e.getX() - 1), e.getY(), (e.getZ() - 1), (e.getX() + 2), (e.getY() + 3), (e.getZ() + 2));
-			renderBox(pose, vc, aabb, zero, -8401440);
+		BlockPos origin = blockEntity.getBlockPos();
+		VertexConsumer lines = bufferSource.getBuffer(RenderType.lines());
+		for (BlockPos target : blockEntity.getTargets()) {
+			BlockPos relative = target.subtract(origin);
+			AABB box = new AABB(relative.getX() - 1, relative.getY(), relative.getZ() - 1,
+					relative.getX() + 2, relative.getY() + 3, relative.getZ() + 2).inflate(-0.03125);
+			LevelRenderer.renderLineBox(poseStack, lines, box, RED, GREEN, BLUE, 1.0f);
 		}
-	}
-
-	private static void renderBox(PoseStack.Pose pose, VertexConsumer vc, AABB box, Vector3f pos, int color) {
-		float offset = 0.03125F;
-		BlockOutliner.renderCube(pose, vc, (float) box.minX + offset, (float) box.minY + offset, (float) box.minZ + offset, (float) box.maxX - offset, (float) box.maxY - offset, (float) box.maxZ - offset, pos, color);
 	}
 }
