@@ -97,7 +97,7 @@ public class SectionRoom {
 	}
 
 	public void markUnsaved() {
-		lc.markUnsaved();
+		lc.setUnsaved(true);
 	}
 
 	public void setWall(Direction dir, boolean gen) {
@@ -194,7 +194,7 @@ public class SectionRoom {
 		if (!visit.isDefeated(pos) && (CellInterpreter.isBossRoom(cell) ||
 				CellInterpreter.isQuadRoom(cell) ||
 				!CellInterpreter.isHallway(cell))) {
-			var origin = new Vec3(this.pos.origin());
+			var origin = this.pos.origin().getCenter();
 			var box = new AABB(origin.add(1.3, 1.3, 1.3), origin.add(14.7, 14.7, 14.7));
 			if (box.contains(sp.position().add(0, sp.getBbHeight() / 2, 0))) {
 				var ins = getOrCreateActiveMobRoomInstance();
@@ -217,7 +217,7 @@ public class SectionRoom {
 		lastTick = level().getGameTime();
 		if (CellInterpreter.isSpecial(getCell())) {
 			if (lastTick % 20 == 0) {
-				var origin = new Vec3(getBlockPos());
+				var origin = getBlockPos().getCenter();
 				var box = new AABB(origin, origin.add(16, 16, 16));
 				var list = level().getEntitiesOfClass(LivingEntity.class, box);
 				for (var e : list) {
