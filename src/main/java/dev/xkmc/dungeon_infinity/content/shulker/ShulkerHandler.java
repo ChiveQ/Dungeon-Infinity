@@ -1,22 +1,21 @@
 package dev.xkmc.dungeon_infinity.content.shulker;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.items.ComponentItemHandler;
 
-public class ShulkerHandler extends ItemAccessItemHandler {
+public class ShulkerHandler extends ComponentItemHandler {
 
-	public ShulkerHandler(ItemAccess itemAccess, DataComponentType<ItemContainerContents> component, int size) {
-		super(itemAccess, component, size);
+	private final Runnable onChanged;
+
+	public ShulkerHandler(ItemStack stack, DataComponentType<ItemContainerContents> component, int size, Runnable onChanged) {
+		super(stack, component, size);
+		this.onChanged = onChanged;
 	}
 
-	public void set(int slot, ItemResource item, int amount) {
-		try (Transaction tr = Transaction.open(null)) {
-			itemAccess.exchange(update(itemAccess.getResource(), slot, item, amount), 1, tr);
-			tr.commit();
-		}
+	@Override
+	protected void onContentsChanged(int slot, ItemStack oldStack, ItemStack newStack) {
+		onChanged.run();
 	}
 }

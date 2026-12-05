@@ -5,50 +5,65 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.IndexModifier;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class VirtualShulkerMenu extends AbstractContainerMenu {
 
-	public static VirtualShulkerMenu fromNetwork(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory) {
-		var handler = new ItemStacksResourceHandler(CONTAINER_SIZE);
-		return new VirtualShulkerMenu(type, containerId, inventory, null, handler, handler::set);
-	}
-
 	private static final int CONTAINER_SIZE = 27;
+
+	public static VirtualShulkerMenu fromNetwork(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory) {
+		return new VirtualShulkerMenu(type, containerId, inventory, null, new ItemStackHandler(CONTAINER_SIZE));
+	}
 
 	private final @Nullable ItemStack focus;
 	private final @Nullable PlayerSlot<?> playerSlot;
-	private final ResourceHandler<ItemResource> container;
+	private final IItemHandlerModifiable container;
 
-
-	public VirtualShulkerMenu(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory, PlayerSlot<?> slot, ItemAccess access) {
-		var handler = new ShulkerHandler(access, DataComponents.CONTAINER, CONTAINER_SIZE);
-		this(type, containerId, inventory, slot, handler, handler::set);
+	public VirtualShulkerMenu(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory,
+			PlayerSlot<?> slot, ItemStack stack, Runnable onChanged) {
+		this(type, containerId, inventory, slot,
+				new ShulkerHandler(stack, DataComponents.CONTAINER, CONTAINER_SIZE, onChanged));
 	}
 
-	public VirtualShulkerMenu(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory, @Nullable PlayerSlot<?> slot, ResourceHandler<ItemResource> container, IndexModifier<ItemResource> modifier) {
+	private VirtualShulkerMenu(MenuType<VirtualShulkerMenu> type, int containerId, Inventory inventory,
+			@Nullable PlayerSlot<?> slot, IItemHandlerModifiable container) {
 		super(type, containerId);
 		focus = slot == null ? null : slot.getItem(inventory.player);
-		this.playerSlot = slot;
+		playerSlot = slot;
 		this.container = container;
-		int rows = 3;
-		int columns = 9;
-
-		for (int y = 0; y < rows; y++) {
-			for (int x = 0; x < columns; x++) {
-				this.addSlot(new ShulkerBoxSlot(container, modifier, x + y * columns, 8 + x * 18, 18 + y * 18));
+		for (int y = 0; y < 3; y++) {
+			for (int x = 0; x < 9; x++) {
+				addSlot(new ShulkerBoxSlot(container, x + y * 9, 8 + x * 18, 18 + y * 18));
 			}
 		}
+		for (int y = 0; y < 3; y++) {
+			for (int x = 0; x < 9; x++) {
+				addPlayerSlot(inventory, x + (y + 1) * 9, 8 + x * 18, 84 + y * 18);
+			}
+		}
+		for (int x = 0; x < 9; x++) {
+			addPlayerSlot(inventory, x, 8 + x * 18, 142);
+		}
+	}
 
-		this.addStandardInventorySlots(inventory, 8, 84);
+	private void addPlayerSlot(Inventory inventory, int index, int x, int y) {
+		addSlot(new Slot(inventory, index, x, y) {
+			@Override
+			public boolean mayPickup(Player player) {
+				return getItem() != focus && super.mayPickup(player);
+			}
+
+			@Override
+			public boolean mayPlace(ItemStack stack) {
+				return getItem() != focus && super.mayPlace(stack);
+			}
+		});
 	}
 
 	@Override
@@ -57,28 +72,32 @@ public class VirtualShulkerMenu extends AbstractContainerMenu {
 	}
 
 	@Override
-	public ItemStack quickMoveStack(Player player, int slotIndex) {
-		ItemStack clicked = ItemStack.EMPTY;
-		Slot slot = this.slots.get(slotIndex);
-		if (slot != null && slot.hasItem()) {
-			ItemStack stack = slot.getItem();
-			clicked = stack.copy();
-			if (slotIndex < this.container.size()) {
-				if (!this.moveItemStackTo(stack, this.container.size(), this.slots.size(), true)) {
-					return ItemStack.EMPTY;
-				}
-			} else if (!this.moveItemStackTo(stack, 0, this.container.size(), false)) {
-				return ItemStack.EMPTY;
-			}
-
-			if (stack.isEmpty()) {
-				slot.setByPlayer(ItemStack.EMPTY);
-			} else {
-				slot.setChanged();
-			}
-		}
-
-		return clicked;
+	public void clicked(int slotId, int button, ClickType clickType, Player player) {
+		if (!stillValid(player)) return;
+		// Number-key and offhand swaps can take an item from a slot other than the clicked slot.
+		if (clickType == ClickType.SWAP && focus != null && button >= 0
+				&& button < player.getInventory().getContainerSize()
+				&& player.getInventory().getItem(button) == focus) return;
+		super.clicked(slotId, button, clickType, player);
 	}
 
+	@Override
+	public ItemStack quickMoveStack(Player player, int slotIndex) {
+		if (!stillValid(player) || slotIndex < 0 || slotIndex >= slots.size()) return ItemStack.EMPTY;
+		Slot slot = slots.get(slotIndex);
+		if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;
+		ItemStack stack = slot.getItem();
+		ItemStack original = stack.copy();
+		int size = container.getSlots();
+		if (slotIndex < size) {
+			if (!moveItemStackTo(stack, size, slots.size(), true)) return ItemStack.EMPTY;
+		} else if (!moveItemStackTo(stack, 0, size, false)) {
+			return ItemStack.EMPTY;
+		}
+		if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+		else slot.setChanged();
+		if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
+		slot.onTake(player, stack);
+		return original;
+	}
 }

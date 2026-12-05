@@ -28,9 +28,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -144,14 +143,14 @@ public class GolemSpawnTicker implements TrialTicker, MobSpawnTicker {
 			level.setBlockAndUpdate(up, Blocks.CHEST.defaultBlockState());
 		}
 
-		ResourceHandler<ItemResource> cap = level.getCapability(Capabilities.Item.BLOCK, up, Direction.DOWN);
+		IItemHandler cap = level.getCapability(Capabilities.ItemHandler.BLOCK, up, Direction.DOWN);
 		if (cap != null) {
 			ArrayList<ItemStack> ans = new ArrayList<>();
 
 			for (ItemStack stack : list) {
-				int inserted = ResourceHandlerUtil.insertStacking(cap, ItemResource.of(stack), stack.getCount(), null);
-				if (inserted < stack.getCount()) {
-					ans.add(stack.copyWithCount(stack.getCount() - inserted));
+				ItemStack remainder = ItemHandlerHelper.insertItemStacked(cap, stack, false);
+				if (!remainder.isEmpty()) {
+					ans.add(remainder);
 				}
 			}
 

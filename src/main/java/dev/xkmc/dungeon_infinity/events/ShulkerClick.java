@@ -13,14 +13,12 @@ import dev.xkmc.l2menustacker.screen.source.SimpleSlotData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.transfer.access.HandlerItemAccess;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 
 public class ShulkerClick extends WritableStackClickHandler {
 
@@ -31,27 +29,31 @@ public class ShulkerClick extends WritableStackClickHandler {
 	@Override
 	protected void handle(ServerPlayer sp, ClickedPlayerSlotResult slot) {
 		var ps = slot.slot();
-		var stack = ps.getItem(sp);
+		if (!(ps.data() instanceof SimpleSlotData data)) return;
+		Container source;
+		if (ps.type() instanceof InventorySource) source = sp.getInventory();
+		else if (ps.type() instanceof EnderSource) source = sp.getEnderChestInventory();
+		else return;
+		if (data.slot() < 0 || data.slot() >= source.getContainerSize()) return;
+		ItemStack stack = source.getItem(data.slot());
+		if (!isAllowed(stack)) return;
 		if (!stack.has(DataComponents.CONTAINER)) {
 			stack.set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+			source.setChanged();
 		}
-		ItemAccess access;
-		if (ps.type() instanceof InventorySource && ps.data() instanceof SimpleSlotData(int index)) {
-			access = ItemAccess.forPlayerSlot(sp, index);
-		} else if (ps.type() instanceof EnderSource && ps.data() instanceof SimpleSlotData(int index)) {
-			var inv = VanillaContainerWrapper.of(sp.getEnderChestInventory());
-			access = new HandlerItemAccess(inv, index);
-		} else return;
 
 		ScreenTracker.onServerOpen(sp);
 		L2MenuStacker.PACKET_HANDLER.toClientPlayer(new CacheMouseToClient(), sp);
-		sp.openMenu(new SimpleMenuProvider((wid, inv, pl) -> new VirtualShulkerMenu(DIMeta.SHULKER.get(), wid, inv, ps, access),
-				stack.getHoverName()));
+		sp.openMenu(new SimpleMenuProvider((wid, inv, pl) -> new VirtualShulkerMenu(
+				DIMeta.SHULKER.get(), wid, inv, ps, stack, () -> {
+					source.setChanged();
+					slot.container().update();
+				}), stack.getHoverName()));
 	}
 
 	@Override
 	public boolean isAllowed(ItemStack stack) {
-		return stack.is(ItemTags.SHULKER_BOXES) && stack.getCount() == 1;
+		return stack.getCount() == 1 && stack.getItem() instanceof BlockItem item
+				&& item.getBlock() instanceof ShulkerBoxBlock;
 	}
-
 }

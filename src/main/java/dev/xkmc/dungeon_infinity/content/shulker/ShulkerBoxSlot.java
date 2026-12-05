@@ -1,15 +1,13 @@
 package dev.xkmc.dungeon_infinity.content.shulker;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.IndexModifier;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerCopySlot;
 
-public class ShulkerBoxSlot extends ResourceHandlerSlot {
+public class ShulkerBoxSlot extends ItemHandlerCopySlot {
 
-	public ShulkerBoxSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> sm, int slot, int x, int y) {
-		super(handler, sm, slot, x, y);
+	public ShulkerBoxSlot(IItemHandler handler, int slot, int x, int y) {
+		super(handler, slot, x, y);
 	}
 
 	@Override
