@@ -4,12 +4,12 @@ import dev.xkmc.dungeon_infinity.content.buff.core.ConsumableBuff;
 import dev.xkmc.dungeon_infinity.content.cap.MazePos;
 import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 public class ChorusBuff extends ConsumableBuff {
 
-	public ChorusBuff(Identifier id, int max) {
+	public ChorusBuff(ResourceLocation id, int max) {
 		super(id, max);
 	}
 

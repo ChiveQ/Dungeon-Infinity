@@ -17,7 +17,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.DataGenerator;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -73,7 +73,7 @@ public class DIConfigGen extends ConfigDataProvider {
 		genShop(map);
 	}
 
-	private TemplateConfig.SpawnPool.Entry entry(int size, int y, Identifier room, int weight) {
+	private TemplateConfig.SpawnPool.Entry entry(int size, int y, ResourceLocation room, int weight) {
 		return new TemplateConfig.SpawnPool.Entry(new TemplateConfig.SpawnContext(size, y), room, weight);
 	}
 

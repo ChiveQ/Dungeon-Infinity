@@ -1,11 +1,11 @@
 package dev.xkmc.dungeon_infinity.content.buff.core;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class ConsumableBuff extends MazeBuff {
 
-	public ConsumableBuff(Identifier id, int max) {
+	public ConsumableBuff(ResourceLocation id, int max) {
 		super(id, max);
 	}
 

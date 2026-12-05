@@ -8,10 +8,10 @@ import dev.xkmc.l2core.serial.config.CollectType;
 import dev.xkmc.l2core.serial.config.ConfigCollect;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -38,11 +38,11 @@ public class TemplateConfig extends BaseConfig {
 
 	@ConfigCollect(CollectType.MAP_COLLECT)
 	@SerialField
-	public final LinkedHashMap<String, LinkedHashMap<Identifier, TemplateData>> templates = new LinkedHashMap<>();
+	public final LinkedHashMap<String, LinkedHashMap<ResourceLocation, TemplateData>> templates = new LinkedHashMap<>();
 
 	@ConfigCollect(CollectType.MAP_OVERWRITE)
 	@SerialField
-	public final LinkedHashMap<Identifier, SpawnPool> spawn = new LinkedHashMap<>();
+	public final LinkedHashMap<ResourceLocation, SpawnPool> spawn = new LinkedHashMap<>();
 
 	private final LinkedHashMap<String, CompiledSet> cache = new LinkedHashMap<>();
 	private CompiledSet[] indexed;
@@ -89,7 +89,7 @@ public class TemplateConfig extends BaseConfig {
 		return new StyleBuilder(this, style);
 	}
 
-	public record TemplateData(int weight, String path, @Nullable Identifier spawn) {
+	public record TemplateData(int weight, String path, @Nullable ResourceLocation spawn) {
 
 		public TemplateData() {
 			this(100, "", null);
@@ -103,14 +103,14 @@ public class TemplateConfig extends BaseConfig {
 
 	public record SpawnPool(int sizeScale, int depthScale, ArrayList<Entry> list) {
 
-		public record Entry(SpawnContext point, Identifier id, int weight) {
+		public record Entry(SpawnContext point, ResourceLocation id, int weight) {
 		}
 
 		public SpawnPool() {
 			this(0, 0, new ArrayList<>());
 		}
 
-		public SpawnPool(Identifier id) {
+		public SpawnPool(ResourceLocation id) {
 			this(0, 0, new ArrayList<>(List.of(new Entry(new SpawnContext(0, 0), id, 100))));
 		}
 
@@ -120,7 +120,7 @@ public class TemplateConfig extends BaseConfig {
 			return ds * ds * sizeScale + dy * dy * depthScale;
 		}
 
-		public @Nullable Identifier fetch(SpawnContext ctx, RandomSource rand) {
+		public @Nullable ResourceLocation fetch(SpawnContext ctx, RandomSource rand) {
 			List<Entry> candidates = new ArrayList<>();
 			int score = Integer.MAX_VALUE;
 			for (var e : list) {
@@ -151,12 +151,12 @@ public class TemplateConfig extends BaseConfig {
 		private final String[] ids;
 		private final CompiledRoom[] data;
 
-		private CompiledSet(String[] ids, String room, Map<Identifier, TemplateData> map) {
+		private CompiledSet(String[] ids, String room, Map<ResourceLocation, TemplateData> map) {
 			this.room = room;
 			Map<String, List<Pair<String, TemplateData>>> split = new LinkedHashMap<>();
 			for (var ent : map.entrySet()) {
 				var id = ent.getKey();
-				split.computeIfAbsent(id.getNamespace(), _ -> new ArrayList<>())
+				split.computeIfAbsent(id.getNamespace(), _var -> new ArrayList<>())
 						.add(Pair.of(id.getPath(), ent.getValue()));
 			}
 			int n = ids.length;
@@ -231,7 +231,7 @@ public class TemplateConfig extends BaseConfig {
 
 		private String root;
 
-		private @Nullable Identifier defaultSpawn = null;
+		private @Nullable ResourceLocation defaultSpawn = null;
 
 		private StyleBuilder(TemplateConfig config, String style) {
 			this.config = config;
@@ -253,7 +253,7 @@ public class TemplateConfig extends BaseConfig {
 		}
 
 		public StyleBuilder spawn(String id, SpawnPool pool) {
-			defaultSpawn = Identifier.fromNamespaceAndPath(style, id);
+			defaultSpawn = ResourceLocation.fromNamespaceAndPath(style, id);
 			config.spawn.put(defaultSpawn, pool);
 			return this;
 		}
@@ -283,7 +283,7 @@ public class TemplateConfig extends BaseConfig {
 			return variant(suffix, weight, room + suffix, parent.defaultSpawn);
 		}
 
-		public VariantBuilder variant(String suffix, int weight, Identifier id) {
+		public VariantBuilder variant(String suffix, int weight, ResourceLocation id) {
 			parent.defaultSpawn = id;
 			parent.config.spawn.put(id, new SpawnPool(id));
 			variant(suffix, weight, room + suffix, id);
@@ -301,9 +301,9 @@ public class TemplateConfig extends BaseConfig {
 			return this;
 		}
 
-		public VariantBuilder variant(String suffix, int weight, String path, @Nullable Identifier id) {
+		public VariantBuilder variant(String suffix, int weight, String path, @Nullable ResourceLocation id) {
 			parent.config.templates.computeIfAbsent(room, k -> new LinkedHashMap<>())
-					.put(Identifier.fromNamespaceAndPath(parent.style, suffix), new TemplateData(weight, parent.root + path, id));
+					.put(ResourceLocation.fromNamespaceAndPath(parent.style, suffix), new TemplateData(weight, parent.root + path, id));
 			return this;
 		}
 

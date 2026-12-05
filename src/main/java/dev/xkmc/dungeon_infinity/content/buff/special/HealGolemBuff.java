@@ -4,7 +4,7 @@ import dev.xkmc.dungeon_infinity.content.buff.core.MazeBuff;
 import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import dev.xkmc.modulargolems.content.item.golem.GolemHolder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -12,7 +12,7 @@ import java.util.List;
 public class HealGolemBuff extends MazeBuff {
 
 
-	public HealGolemBuff(Identifier id, int max) {
+	public HealGolemBuff(ResourceLocation id, int max) {
 		super(id, max);
 	}
 

@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.*;
@@ -16,13 +16,13 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
 
 public class MazeChunkGenerator extends EmptyChunkGenerator {
 
-	public static final Identifier ID = DungeonInfinity.loc("maze_chunkgen");
+	public static final ResourceLocation ID = DungeonInfinity.loc("maze_chunkgen");
 
 	public static final MapCodec<MazeChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Biome.CODEC.fieldOf("biome").forGetter(x -> x.biome)

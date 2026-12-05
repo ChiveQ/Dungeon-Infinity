@@ -5,7 +5,7 @@ import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -33,7 +33,7 @@ public class TestSpawnTicker implements MobSpawnTicker {
 	public void start(ServerLevel level, MobRoomHolder ins) {
 		for (var r : ins.list) {
 			var pos = r.getBlockPos().offset(8, 3, 8);
-			var e = EntityType.ZOMBIE.spawn(level, pos, EntitySpawnReason.TRIAL_SPAWNER);
+			var e = EntityType.ZOMBIE.spawn(level, pos, MobSpawnType.TRIAL_SPAWNER);
 			if (e != null) {
 				level.addFreshEntity(e);
 				mobs.add(e);

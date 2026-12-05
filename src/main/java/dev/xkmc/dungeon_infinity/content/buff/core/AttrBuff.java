@@ -2,7 +2,7 @@ package dev.xkmc.dungeon_infinity.content.buff.core;
 
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class AttrBuff extends MazeBuff {
 
-	private static final Identifier DUMMY = Identifier.withDefaultNamespace("dummy");
+	private static final ResourceLocation DUMMY = ResourceLocation.withDefaultNamespace("dummy");
 
 	public record AttrEntry(Holder<Attribute> attr, double amount, AttributeModifier.Operation op) {
 
@@ -24,7 +24,7 @@ public class AttrBuff extends MazeBuff {
 
 	private final List<AttrEntry> attrs;
 
-	public AttrBuff(Identifier id, int max, List<AttrEntry> attrs) {
+	public AttrBuff(ResourceLocation id, int max, List<AttrEntry> attrs) {
 		super(id, max);
 		this.attrs = attrs;
 	}

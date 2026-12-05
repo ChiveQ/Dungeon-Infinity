@@ -4,7 +4,7 @@ import dev.xkmc.dungeon_infinity.content.buff.core.MazeBuff;
 import dev.xkmc.dungeon_infinity.content.buff.core.PotionBuff;
 import dev.xkmc.l2damagetracker.contents.attack.DamageData;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 
@@ -14,7 +14,7 @@ public class NinjaBuff extends MazeBuff {
 
 	private final PotionBuff.PotionEntry potion;
 
-	public NinjaBuff(Identifier id, int max, PotionBuff.PotionEntry potion) {
+	public NinjaBuff(ResourceLocation id, int max, PotionBuff.PotionEntry potion) {
 		super(id, max);
 		this.potion = potion;
 	}

@@ -6,7 +6,7 @@ import dev.xkmc.l2core.serial.config.CollectType;
 import dev.xkmc.l2core.serial.config.ConfigCollect;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.Item;
@@ -22,7 +22,7 @@ public class ShopConfig extends BaseConfig {
 		return DungeonInfinity.SHOPS.getMerged().icon;
 	}
 
-	public static List<Entry> build(Identifier key, RandomSource rand) {
+	public static List<Entry> build(ResourceLocation key, RandomSource rand) {
 		var config = DungeonInfinity.SHOPS.getMerged();
 		List<Entry> ans = new ArrayList<>();
 		var offerList = config.shops.get(key);
@@ -49,11 +49,11 @@ public class ShopConfig extends BaseConfig {
 
 	@ConfigCollect(CollectType.MAP_COLLECT)
 	@SerialField
-	public final LinkedHashMap<Identifier, ArrayList<OfferPool>> shops = new LinkedHashMap<>();
+	public final LinkedHashMap<ResourceLocation, ArrayList<OfferPool>> shops = new LinkedHashMap<>();
 
 	@ConfigCollect(CollectType.MAP_COLLECT)
 	@SerialField
-	public final LinkedHashMap<Identifier, ArrayList<Entry>> offers = new LinkedHashMap<>();
+	public final LinkedHashMap<ResourceLocation, ArrayList<Entry>> offers = new LinkedHashMap<>();
 
 	@ConfigCollect(CollectType.MAP_OVERWRITE)
 	@SerialField
@@ -63,7 +63,7 @@ public class ShopConfig extends BaseConfig {
 		return new ShopBuilder(this, style);
 	}
 
-	public record OfferPool(Identifier offer, int count) {
+	public record OfferPool(ResourceLocation offer, int count) {
 
 	}
 
@@ -87,16 +87,16 @@ public class ShopConfig extends BaseConfig {
 		}
 
 		public PoolBuilder addPool(String id) {
-			return new PoolBuilder(this, Identifier.fromNamespaceAndPath(style, id));
+			return new PoolBuilder(this, ResourceLocation.fromNamespaceAndPath(style, id));
 		}
 
 		public ShopBuilder shop(String type, Map<String, Integer> map) {
 			//map = new TreeMap<>(map);
 			ArrayList<OfferPool> list = new ArrayList<>();
 			for (var ent : map.entrySet()) {
-				list.add(new OfferPool(Identifier.fromNamespaceAndPath(style, ent.getKey()), ent.getValue()));
+				list.add(new OfferPool(ResourceLocation.fromNamespaceAndPath(style, ent.getKey()), ent.getValue()));
 			}
-			parent.shops.put(Identifier.fromNamespaceAndPath(style, type), list);
+			parent.shops.put(ResourceLocation.fromNamespaceAndPath(style, type), list);
 			return this;
 		}
 
@@ -143,13 +143,13 @@ public class ShopConfig extends BaseConfig {
 	public static class PoolBuilder {
 
 		private final ShopBuilder parent;
-		private final Identifier id;
+		private final ResourceLocation id;
 
 		private Item currency = Items.EMERALD;
 
 		private final ArrayList<Entry> list = new ArrayList<>();
 
-		public PoolBuilder(ShopBuilder parent, Identifier id) {
+		public PoolBuilder(ShopBuilder parent, ResourceLocation id) {
 			this.parent = parent;
 			this.id = id;
 		}

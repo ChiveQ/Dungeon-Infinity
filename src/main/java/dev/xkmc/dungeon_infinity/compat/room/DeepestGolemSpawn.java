@@ -19,7 +19,7 @@ import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -30,33 +30,33 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public class DeepestGolemSpawn extends AbstractGolemSpawn {
 
-	public static Identifier loc(String id) {
+	public static ResourceLocation loc(String id) {
 		return DungeonInfinity.loc("deepest/" + id);
 	}
 
-	public static final Identifier ITEM_LARGE_ARMOR_2 = loc("large_armor_2");
-	public static final Identifier ITEM_LARGE_WEAPON_3 = loc("large_weapon_3");
-	public static final Identifier ITEM_LARGE_SHOULDER = loc("large_weapon_shoulder");
-	public static final Identifier ITEM_HUMANOID_ARMOR_MISC = loc("humanoid_armor_misc");
-	public static final Identifier ITEM_HUMANOID_MELEE = loc("humanoid_weapon_melee");
-	public static final Identifier ITEM_HUMANOID_RIDER_MELEE = loc("humanoid_weapon_rider_melee");
-	public static final Identifier ITEM_HUMANOID_BOW = loc("humanoid_weapon_bow");
-	public static final Identifier ITEM_HUMANOID_TIPPED = loc("humanoid_weapon_tipped_arrow");
-	public static final Identifier ITEM_HUMANOID_ROCKET = loc("humanoid_weapon_rocket_crossbow");
-	public static final Identifier ITEM_HORSE_ARMOR = loc("horse_armor");
-	public static final Identifier ITEM_DOG_ARMOR = loc("dog_armor");
+	public static final ResourceLocation ITEM_LARGE_ARMOR_2 = loc("large_armor_2");
+	public static final ResourceLocation ITEM_LARGE_WEAPON_3 = loc("large_weapon_3");
+	public static final ResourceLocation ITEM_LARGE_SHOULDER = loc("large_weapon_shoulder");
+	public static final ResourceLocation ITEM_HUMANOID_ARMOR_MISC = loc("humanoid_armor_misc");
+	public static final ResourceLocation ITEM_HUMANOID_MELEE = loc("humanoid_weapon_melee");
+	public static final ResourceLocation ITEM_HUMANOID_RIDER_MELEE = loc("humanoid_weapon_rider_melee");
+	public static final ResourceLocation ITEM_HUMANOID_BOW = loc("humanoid_weapon_bow");
+	public static final ResourceLocation ITEM_HUMANOID_TIPPED = loc("humanoid_weapon_tipped_arrow");
+	public static final ResourceLocation ITEM_HUMANOID_ROCKET = loc("humanoid_weapon_rocket_crossbow");
+	public static final ResourceLocation ITEM_HORSE_ARMOR = loc("horse_armor");
+	public static final ResourceLocation ITEM_DOG_ARMOR = loc("dog_armor");
 
-	public static final Identifier LARGE_3 = loc("large_3");
-	public static final Identifier LARGE_SHOULDER = loc("large_shoulder");
+	public static final ResourceLocation LARGE_3 = loc("large_3");
+	public static final ResourceLocation LARGE_SHOULDER = loc("large_shoulder");
 
-	public static final Identifier HUMANOID_MELEE = loc("humanoid_melee");
-	public static final Identifier HUMANOID_RANGED = loc("humanoid_ranged");
-	public static final Identifier HUMANOID_TIPPED = loc("humanoid_tipped");
-	public static final Identifier HUMANOID_ROCKET = loc("humanoid_rocket");
-	public static final Identifier HUMANOID_RIDER_MELEE = loc("humanoid_rider_melee");
-	public static final Identifier HUMANOID_RIDER_RANGED = loc("humanoid_rider_ranged");
+	public static final ResourceLocation HUMANOID_MELEE = loc("humanoid_melee");
+	public static final ResourceLocation HUMANOID_RANGED = loc("humanoid_ranged");
+	public static final ResourceLocation HUMANOID_TIPPED = loc("humanoid_tipped");
+	public static final ResourceLocation HUMANOID_ROCKET = loc("humanoid_rocket");
+	public static final ResourceLocation HUMANOID_RIDER_MELEE = loc("humanoid_rider_melee");
+	public static final ResourceLocation HUMANOID_RIDER_RANGED = loc("humanoid_rider_ranged");
 
-	public static final Identifier MIXED = loc("mixed");
+	public static final ResourceLocation MIXED = loc("mixed");
 
 	public static void add(ConfigDataProvider.Collector map) {
 

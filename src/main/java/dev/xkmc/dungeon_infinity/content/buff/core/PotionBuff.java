@@ -3,7 +3,7 @@ package dev.xkmc.dungeon_infinity.content.buff.core;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffect;
@@ -35,7 +35,7 @@ public class PotionBuff extends MazeBuff {
 
 	private final List<PotionEntry> effs;
 
-	public PotionBuff(Identifier id, int max, List<PotionEntry> items) {
+	public PotionBuff(ResourceLocation id, int max, List<PotionEntry> items) {
 		super(id, max);
 		this.effs = items;
 	}

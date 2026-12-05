@@ -12,7 +12,7 @@ import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -55,7 +55,7 @@ public class DILootProvider {
 		)))).apply(SetComponentsFunction.setComponent(DataComponents.UNBREAKABLE, Unit.INSTANCE));
 	}
 
-	public static LootPoolEntryContainer.Builder<?> getGolem(GolemHolder<?, ?> holder, Identifier rl) {
+	public static LootPoolEntryContainer.Builder<?> getGolem(GolemHolder<?, ?> holder, ResourceLocation rl) {
 		ArrayList<GolemHolderMaterial.Entry> mats = new ArrayList<>();
 		for (var part : holder.getEntityType().values()) {
 			mats.add(new GolemHolderMaterial.Entry(part.toItem(), rl));

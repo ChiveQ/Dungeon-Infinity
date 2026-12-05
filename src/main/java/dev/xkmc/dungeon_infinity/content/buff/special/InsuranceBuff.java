@@ -4,7 +4,7 @@ import dev.xkmc.dungeon_infinity.content.buff.core.ConsumableBuff;
 import dev.xkmc.dungeon_infinity.content.buff.core.MazeBuff;
 import dev.xkmc.dungeon_infinity.init.data.DILang;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStackTemplate;
 
@@ -16,7 +16,7 @@ public class InsuranceBuff extends ConsumableBuff {
 	private final List<ItemStackTemplate> items;
 	private final int exp;
 
-	public InsuranceBuff(Identifier id, int max, int exp, List<ItemStackTemplate> items) {
+	public InsuranceBuff(ResourceLocation id, int max, int exp, List<ItemStackTemplate> items) {
 		super(id, max);
 		this.exp = exp;
 		this.items = items;

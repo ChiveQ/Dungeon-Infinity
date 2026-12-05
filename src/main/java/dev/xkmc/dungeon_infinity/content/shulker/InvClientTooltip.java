@@ -5,12 +5,12 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 public record InvClientTooltip(InvTooltip inv) implements ClientTooltipComponent {
 
-	public static final Identifier TEXTURE_LOCATION = Identifier.withDefaultNamespace("container/slot");
+	public static final ResourceLocation TEXTURE_LOCATION = ResourceLocation.withDefaultNamespace("container/slot");
 
 	@Override
 	public int getHeight(Font font) {

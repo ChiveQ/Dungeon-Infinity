@@ -12,17 +12,17 @@ import dev.xkmc.l2modularblock.mult.UseItemOnBlockMethod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.ItemCost;
@@ -31,7 +31,7 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class MerchantBlock implements UseItemOnBlockMethod {
 
@@ -43,9 +43,9 @@ public class MerchantBlock implements UseItemOnBlockMethod {
 		var maze = MazeRoomData.get(level, SectionPos.of(pos));
 		if (maze == null) return null;
 		String style = TemplateConfig.get().styleName(CellInterpreter.getStyle(maze.getCell()));
-		var config = ShopConfig.build(Identifier.fromNamespaceAndPath(style, type), RandomSource.create(Mth.getSeed(pos)));
+		var config = ShopConfig.build(ResourceLocation.fromNamespaceAndPath(style, type), RandomSource.create(Mth.getSeed(pos)));
 		if (config.isEmpty()) return null;
-		WanderingTrader trader = EntityType.WANDERING_TRADER.spawn(level, pos, EntitySpawnReason.MOB_SUMMONED);
+		WanderingTrader trader = EntityType.WANDERING_TRADER.spawn(level, pos, MobSpawnType.MOB_SUMMONED);
 		if (trader == null) return null;
 		trader.setDespawnDelay(48000);
 		trader.setWanderTarget(pos);

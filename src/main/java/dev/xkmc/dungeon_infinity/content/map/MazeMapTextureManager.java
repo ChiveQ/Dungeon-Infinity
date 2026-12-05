@@ -10,7 +10,7 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.Vec3i;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class MazeMapTextureManager implements AutoCloseable {
 
@@ -54,15 +54,15 @@ public class MazeMapTextureManager implements AutoCloseable {
 		}
 
 		public MapTextureData getDetail(MazePos pos) {
-			return detail.computeIfAbsent(pos.key(), _ -> new MapTextureData(dim, pos));
+			return detail.computeIfAbsent(pos.key(), _var -> new MapTextureData(dim, pos));
 		}
 
 		public PathTextureData getPath(MazePos pos) {
-			return path.computeIfAbsent(pos.key(), _ -> new PathTextureData(pos));
+			return path.computeIfAbsent(pos.key(), _var -> new PathTextureData(pos));
 		}
 
 		public FogTextureData getFog(MazePos pos) {
-			return fog.computeIfAbsent(pos.key(), _ -> new FogTextureData(pos));
+			return fog.computeIfAbsent(pos.key(), _var -> new FogTextureData(pos));
 		}
 
 		@Override
@@ -80,7 +80,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 		private final DynamicTexture texture;
 		private final Vec3i pos;
 
-		public final Identifier id;
+		public final ResourceLocation id;
 
 		public int w, h;
 		public int[][] data;
@@ -139,7 +139,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 		private final DynamicTexture texture;
 		private final Vec3i pos;
 
-		public final Identifier id;
+		public final ResourceLocation id;
 
 		public int w, h;
 		public int[][] data;
@@ -202,7 +202,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 		private final DynamicTexture texture;
 		private final Vec3i pos;
 
-		public final Identifier id;
+		public final ResourceLocation id;
 
 		public int w, h;
 		public int[][] data;

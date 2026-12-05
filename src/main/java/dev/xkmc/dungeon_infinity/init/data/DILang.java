@@ -7,7 +7,7 @@ import dev.xkmc.modulargolems.init.ModularGolems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Util;
 
 import javax.annotation.Nullable;
@@ -80,7 +80,7 @@ public enum DILang {
 		return Component.translatable(ModularGolems.MODID + "." + s);
 	}
 
-	public static MutableComponent fromTrial(Identifier id) {
+	public static MutableComponent fromTrial(ResourceLocation id) {
 		return Component.translatable(Util.makeDescriptionId("trial", id));
 	}
 

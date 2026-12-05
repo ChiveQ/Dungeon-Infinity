@@ -14,28 +14,28 @@ import dev.xkmc.l2core.serial.config.ConfigDataProvider;
 import dev.xkmc.modulargolems.init.ModularGolems;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import dev.xkmc.modulargolems.init.registrate.GolemTypes;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
 
 public class EarlyGolemSpawn extends AbstractGolemSpawn {
 
-	public static Identifier loc(String id) {
+	public static ResourceLocation loc(String id) {
 		return DungeonInfinity.loc("early/" + id);
 	}
 
-	public static final Identifier ITEM_HUMANOID_ARMOR_MISC = loc("humanoid_armor_misc");
-	public static final Identifier ITEM_HUMANOID_MELEE = loc("humanoid_weapon_melee");
-	public static final Identifier ITEM_HUMANOID_RIDER_MELEE = loc("humanoid_weapon_rider_melee");
-	public static final Identifier ITEM_HUMANOID_BOW = loc("humanoid_weapon_bow");
+	public static final ResourceLocation ITEM_HUMANOID_ARMOR_MISC = loc("humanoid_armor_misc");
+	public static final ResourceLocation ITEM_HUMANOID_MELEE = loc("humanoid_weapon_melee");
+	public static final ResourceLocation ITEM_HUMANOID_RIDER_MELEE = loc("humanoid_weapon_rider_melee");
+	public static final ResourceLocation ITEM_HUMANOID_BOW = loc("humanoid_weapon_bow");
 
-	public static final Identifier LARGE_1 = loc("large_1");
+	public static final ResourceLocation LARGE_1 = loc("large_1");
 
-	public static final Identifier HUMANOID_MELEE = loc("humanoid_melee");
-	public static final Identifier HUMANOID_RANGED = loc("humanoid_ranged");
-	public static final Identifier HUMANOID_RIDER_MELEE = loc("humanoid_rider_melee");
-	public static final Identifier HUMANOID_RIDER_RANGED = loc("humanoid_rider_ranged");
+	public static final ResourceLocation HUMANOID_MELEE = loc("humanoid_melee");
+	public static final ResourceLocation HUMANOID_RANGED = loc("humanoid_ranged");
+	public static final ResourceLocation HUMANOID_RIDER_MELEE = loc("humanoid_rider_melee");
+	public static final ResourceLocation HUMANOID_RIDER_RANGED = loc("humanoid_rider_ranged");
 
 	public static void add(ConfigDataProvider.Collector map) {
 

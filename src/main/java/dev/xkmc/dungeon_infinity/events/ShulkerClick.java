@@ -11,7 +11,7 @@ import dev.xkmc.l2menustacker.screen.source.EnderSource;
 import dev.xkmc.l2menustacker.screen.source.InventorySource;
 import dev.xkmc.l2menustacker.screen.source.SimpleSlotData;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.SimpleMenuProvider;
@@ -24,7 +24,7 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 public class ShulkerClick extends WritableStackClickHandler {
 
-	public ShulkerClick(Identifier rl) {
+	public ShulkerClick(ResourceLocation rl) {
 		super(rl);
 	}
 

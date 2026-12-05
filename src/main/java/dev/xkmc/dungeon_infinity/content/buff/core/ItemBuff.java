@@ -1,7 +1,7 @@
 package dev.xkmc.dungeon_infinity.content.buff.core;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStackTemplate;
 
@@ -12,7 +12,7 @@ public class ItemBuff extends MazeBuff {
 
 	private final List<ItemStackTemplate> items;
 
-	public ItemBuff(Identifier id, int max, List<ItemStackTemplate> items) {
+	public ItemBuff(ResourceLocation id, int max, List<ItemStackTemplate> items) {
 		super(id, max);
 		this.items = items;
 	}

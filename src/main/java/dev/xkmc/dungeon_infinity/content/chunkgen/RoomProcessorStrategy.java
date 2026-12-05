@@ -101,7 +101,7 @@ public class RoomProcessorStrategy {
 			int b = (1 << b0) | (1 << b1);
 			int p0 = x0 * r1 + z0;
 			int dis = Math.min(branch[x0][z0].dist(), branch[x1][z1].dist());
-			map.compute(b, (_, old) -> old == null || old.getFirst() < dis ? Pair.of(dis, dir << 16 | p0) : old);
+			map.compute(b, (_var, old) -> old == null || old.getFirst() < dis ? Pair.of(dis, dir << 16 | p0) : old);
 		}
 
 	}

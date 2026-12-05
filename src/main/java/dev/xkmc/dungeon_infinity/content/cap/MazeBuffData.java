@@ -8,7 +8,7 @@ import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
 import dev.xkmc.l2damagetracker.contents.attack.DamageData;
 import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 
@@ -20,7 +20,7 @@ import java.util.List;
 public class MazeBuffData {
 
 	@SerialField
-	public final LinkedHashMap<Identifier, Integer> buffs = new LinkedHashMap<>();
+	public final LinkedHashMap<ResourceLocation, Integer> buffs = new LinkedHashMap<>();
 
 	@SerialField
 	public int largeBuff, smallBuff, rerollChance;

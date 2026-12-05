@@ -13,7 +13,7 @@ import dev.xkmc.modulargolems.content.entity.common.AbstractGolemEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.bossevents.CustomBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -43,7 +43,7 @@ public class GolemSpawnTicker implements TrialTicker, MobSpawnTicker {
 	@SerialField
 	private final TrialData data = new TrialData();
 	@SerialField
-	public @Nullable Identifier trial = null;
+	public @Nullable ResourceLocation trial = null;
 	@SerialField
 	public final List<BlockPos> targets = new ArrayList<>();
 	@SerialField

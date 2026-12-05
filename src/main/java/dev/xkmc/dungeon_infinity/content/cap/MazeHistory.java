@@ -21,14 +21,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -37,7 +37,7 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 
 	private static final int R = 25, MAX = 80;
 
-	public record RespawnData(Identifier dim, BlockPos pos, float yaw, float pitch, boolean forced) {
+	public record RespawnData(ResourceLocation dim, BlockPos pos, float yaw, float pitch, boolean forced) {
 
 		public static @Nullable RespawnData of(ServerPlayer.@Nullable RespawnConfig config) {
 			if (config == null) return null;
@@ -67,7 +67,7 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 
 	@SerialField
 	@Nullable
-	public Identifier entryDim;
+	public ResourceLocation entryDim;
 
 	@SerialField
 	@Nullable

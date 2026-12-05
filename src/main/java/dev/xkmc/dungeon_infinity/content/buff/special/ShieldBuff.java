@@ -4,14 +4,14 @@ import dev.xkmc.dungeon_infinity.content.buff.core.MazeBuff;
 import dev.xkmc.l2damagetracker.contents.attack.DamageData;
 import dev.xkmc.l2damagetracker.contents.attack.DamageModifier;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 
 public class ShieldBuff extends MazeBuff {
 
-	public ShieldBuff(Identifier id, int max) {
+	public ShieldBuff(ResourceLocation id, int max) {
 		super(id, max);
 	}
 
