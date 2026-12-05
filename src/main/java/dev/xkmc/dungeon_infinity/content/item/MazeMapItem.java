@@ -16,19 +16,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
+import java.util.List;
 
 public class MazeMapItem extends Item {
 
@@ -37,9 +35,10 @@ public class MazeMapItem extends Item {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
-		if (owner instanceof Player && level.dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
-			var source = level.getChunkSource();
+	public void inventoryTick(ItemStack stack, Level level, Entity owner, int slot, boolean bool) {
+		if (!level.isClientSide() && owner instanceof Player && level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
+			ServerLevel sl = (ServerLevel)level;
+			var source = sl.getChunkSource();
 			var random = source.randomState();
 			long seed = random.getOrCreateRandomFactory(MazeChunkGenerator.ID).at(0, 0, 0).nextLong();
 			stack.set(DIItems.SEED, seed);
@@ -47,8 +46,8 @@ public class MazeMapItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> list, TooltipFlag tooltipFlag) {
-		list.accept(DILang.MAP.get());
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
+		list.add(DILang.MAP.get());
 	}
 
 	@Override
@@ -56,7 +55,7 @@ public class MazeMapItem extends Item {
 		var level = context.getLevel();
 		var stack = context.getItemInHand();
 		boolean clickAnchor = level.getBlockState(context.getClickedPos()).is(Blocks.RESPAWN_ANCHOR);
-		if (level.dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
+		if (level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
 			var seed = stack.get(DIItems.SEED);
 			if (seed == null) return InteractionResult.FAIL;
 			if (level.isClientSide()) {
@@ -68,10 +67,11 @@ public class MazeMapItem extends Item {
 	}
 
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		if (level.dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
-			var seed = player.getItemInHand(hand).get(DIItems.SEED);
-			if (seed == null) return InteractionResult.FAIL;
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
+			var seed = stack.get(DIItems.SEED);
+			if (seed == null) return InteractionResultHolder.fail(stack);
 			if (level.isClientSide()) {
 				var data = DIMeta.HISTORY.type().getOrCreate(player);
 				boolean canUse = false;
@@ -83,9 +83,9 @@ public class MazeMapItem extends Item {
 				}
 				ClientHandler.openScreen(seed, canUse);
 			}
-			return InteractionResult.SUCCESS;
+			return InteractionResultHolder.success(stack);
 		}
-		return InteractionResult.FAIL;
+		return InteractionResultHolder.fail(stack);
 	}
 
 	public static class ClientHandler {

@@ -23,7 +23,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -106,7 +106,8 @@ public class CopperGolemSpawn extends AbstractGolemSpawn {
 			var patch = DataComponentPatch.builder()
 					.set(DataComponents.ENCHANTMENTS, ench.toImmutable())
 					.build();
-			ItemStackTemplate bow = new ItemStackTemplate(GolemItems.IRON_BOW.get(), patch);
+			ItemStack bow = new ItemStack(GolemItems.IRON_BOW.get());
+			bow.applyComponents(patch);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_BOW, new EquipmentConfig()
 					.add(EquipmentSlot.MAINHAND, 100, bow)
@@ -127,10 +128,11 @@ public class CopperGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.CHEST, 50, Items.GOLDEN_CHESTPLATE, 30)
 					.add(EquipmentSlot.LEGS, 50, Items.GOLDEN_LEGGINGS, 30)
 					.add(EquipmentSlot.FEET, 50, Items.GOLDEN_BOOTS, 30)
-					.add(EquipmentSlot.HEAD, 50, Items.COPPER_HELMET, 20)
-					.add(EquipmentSlot.CHEST, 50, Items.COPPER_CHESTPLATE, 20)
-					.add(EquipmentSlot.LEGS, 50, Items.COPPER_LEGGINGS, 20)
-					.add(EquipmentSlot.FEET, 50, Items.COPPER_BOOTS, 20)
+					// 1.21.1无铜盔甲
+//					.add(EquipmentSlot.HEAD, 50, Items.COPPER_HELMET, 20)
+//					.add(EquipmentSlot.CHEST, 50, Items.COPPER_CHESTPLATE, 20)
+//					.add(EquipmentSlot.LEGS, 50, Items.COPPER_LEGGINGS, 20)
+//					.add(EquipmentSlot.FEET, 50, Items.COPPER_BOOTS, 20)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
@@ -157,8 +159,9 @@ public class CopperGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_RIDER_MELEE, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 100, Items.IRON_SPEAR, 20)
-					.add(EquipmentSlot.MAINHAND, 200, Items.DIAMOND_SPEAR, 15)
+					// 1.21.1无矛
+//					.add(EquipmentSlot.MAINHAND, 100, Items.IRON_SPEAR, 20)
+//					.add(EquipmentSlot.MAINHAND, 200, Items.DIAMOND_SPEAR, 15)
 					.add(EquipmentSlot.MAINHAND, 100, Items.TRIDENT, 30)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 20)
 			);

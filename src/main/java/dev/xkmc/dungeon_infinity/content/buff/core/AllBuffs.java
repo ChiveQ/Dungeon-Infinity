@@ -9,7 +9,7 @@ import dev.xkmc.modulargolems.init.registrate.GolemItems;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.List;
@@ -30,25 +30,25 @@ public class AllBuffs {
 	));
 
 	public static final ItemBuff TREASURE = new ItemBuff(DungeonInfinity.loc("treasure"), 10, List.of(
-			new ItemStackTemplate(GolemItems.RECYCLE),
-			new ItemStackTemplate(Items.DIAMOND, 2),
-			new ItemStackTemplate(Items.EMERALD, 16)
+			new ItemStack(GolemItems.RECYCLE.get()),
+			new ItemStack(Items.DIAMOND, 2),
+			new ItemStack(Items.EMERALD, 16)
 	));
 
 	public static final PotionBuff BLESS = new PotionBuff(DungeonInfinity.loc("bless"), 10, List.of(
-			new PotionBuff.PotionEntry(MobEffects.RESISTANCE, 2, 1200),
+			new PotionBuff.PotionEntry(MobEffects.DAMAGE_RESISTANCE, 2, 1200),
 			new PotionBuff.PotionEntry(MobEffects.REGENERATION, 1, 1200),
-			new PotionBuff.PotionEntry(MobEffects.SPEED, 3, 1200),
+			new PotionBuff.PotionEntry(MobEffects.MOVEMENT_SPEED, 3, 1200),
 			new PotionBuff.PotionEntry(MobEffects.INVISIBILITY, 0, 1200)
 	));
 
 	public static final InsuranceBuff INSURANCE = new InsuranceBuff(DungeonInfinity.loc("insurance"), 10, 100, List.of(
-			new ItemStackTemplate(DIItems.KEY_OF_TOMB),
-			new ItemStackTemplate(Items.EMERALD, 16)
+			new ItemStack(DIItems.KEY_OF_TOMB.get()),
+			new ItemStack(Items.EMERALD, 16)
 	));
 
 	public static final ExtraRewardBuff REWARD = new ExtraRewardBuff(DungeonInfinity.loc("reward"), 12, 7, List.of(
-			new ItemStackTemplate(Items.EMERALD, 1)
+			new ItemStack(Items.EMERALD, 1)
 	));
 
 	public static final NinjaBuff NINJA = new NinjaBuff(DungeonInfinity.loc("ninja"), 1,

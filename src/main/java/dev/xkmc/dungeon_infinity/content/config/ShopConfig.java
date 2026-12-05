@@ -8,9 +8,9 @@ import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.*;
@@ -32,7 +32,7 @@ public class ShopConfig extends BaseConfig {
 			if (list == null || list.isEmpty()) continue;
 			var set = new LinkedHashSet<>(list);
 			for (int i = 0; i < offer.count; i++) {
-				var builder = new WeightedList.Builder<Entry>();
+				var builder = new SimpleWeightedRandomList.Builder<Entry>();
 				for (var e : set) {
 					builder.add(e, e.weight());
 				}
@@ -40,7 +40,7 @@ public class ShopConfig extends BaseConfig {
 				var opt = pool.getRandom(rand);
 				if (opt.isPresent()) {
 					set.remove(opt.get());
-					ans.add(opt.get());
+					ans.add(opt.get().data());
 				}
 			}
 		}
@@ -67,8 +67,10 @@ public class ShopConfig extends BaseConfig {
 
 	}
 
-	public record Entry(Item cost, int count, ItemStackTemplate result, int weight, int limit) {
-
+	public record Entry(Item cost, int count, ItemStack result, int weight, int limit) {
+		public Entry {
+			result = result.copy();
+		}
 	}
 
 	public ShopConfig setIcon(Map<String, Item> map) {
@@ -165,15 +167,15 @@ public class ShopConfig extends BaseConfig {
 		}
 
 		public PoolBuilder add(int cost, Item result, int count, int weight, int limit) {
-			return add(new Entry(currency, cost, new ItemStackTemplate(result, count), weight, limit));
+			return add(new Entry(currency, cost, new ItemStack(result, count), weight, limit));
 		}
 
-		public PoolBuilder add(int cost, ItemStackTemplate stack, int weight, int limit) {
+		public PoolBuilder add(int cost, ItemStack stack, int weight, int limit) {
 			return add(new Entry(currency, cost, stack, weight, limit));
 		}
 
 		public PoolBuilder buy(Item input, int count, int price, int weight, int limit) {
-			return add(new Entry(input, count, new ItemStackTemplate(currency, price), weight, limit));
+			return add(new Entry(input, count, new ItemStack(currency, price), weight, limit));
 		}
 
 		public ShopBuilder end() {

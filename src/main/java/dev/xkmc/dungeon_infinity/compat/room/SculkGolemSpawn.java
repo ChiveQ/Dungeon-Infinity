@@ -24,7 +24,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -114,7 +114,8 @@ public class SculkGolemSpawn extends AbstractGolemSpawn {
 			var patch = DataComponentPatch.builder()
 					.set(DataComponents.ENCHANTMENTS, ench.toImmutable())
 					.build();
-			ItemStackTemplate bow = new ItemStackTemplate(GolemItems.NETHERITE_BOW.get(), patch);
+			ItemStack bow = new ItemStack(GolemItems.NETHERITE_BOW.get());
+			bow.applyComponents(patch);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_BOW, new EquipmentConfig()
 					.add(EquipmentSlot.MAINHAND, 100, bow)
@@ -137,7 +138,7 @@ public class SculkGolemSpawn extends AbstractGolemSpawn {
 							100, GolemItems.FLAME_THROWER.get()))
 					.add(ExtraEquipmentSlot.RIGHT_SHOULDER, new EquipmentConfig.EquipmentEntry(
 							100, GolemItems.FLAME_THROWER.get()))
-					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(30))
+					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(30, Items.ARROW)) // 后参本缺、盖当为矢
 					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(
 							40, Items.FIRE_CHARGE))
 					.add(ExtraEquipmentSlot.ARROW, new EquipmentConfig.EquipmentEntry(
@@ -160,7 +161,7 @@ public class SculkGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.BODY, 50, Items.NETHERITE_HORSE_ARMOR)
+//					.add(EquipmentSlot.BODY, 50, Items.NETHERITE_HORSE_ARMOR) //1.21.1无下界合金马铠
 					.add(EquipmentSlot.BODY, 50, Items.DIAMOND_HORSE_ARMOR)
 			);
 
@@ -180,7 +181,7 @@ public class SculkGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_RIDER_MELEE, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 200, Items.NETHERITE_SPEAR, 30)
+//					.add(EquipmentSlot.MAINHAND, 200, Items.NETHERITE_SPEAR, 30) // 1.21.1无矛
 					.add(EquipmentSlot.MAINHAND, 100, Items.TRIDENT, 30)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 30)
 			);

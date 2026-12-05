@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -82,7 +83,7 @@ public class MazeWallBlock {
 	public static class Drop implements UseItemOnBlockMethod, SpecialDropBlockMethod {
 
 		@Override
-		public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player pl, InteractionHand hand, BlockHitResult result) {
+		public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player pl, InteractionHand hand, BlockHitResult result) {
 			if (stack.is(Items.NETHER_STAR)) {
 				if (!level.isClientSide()) {
 					for (Direction dire : Direction.values()) {
@@ -98,7 +99,7 @@ public class MazeWallBlock {
 					if (!pl.getAbilities().instabuild)
 						stack.shrink(1);
 				}
-				return InteractionResult.SUCCESS;
+				return ItemInteractionResult.SUCCESS;
 			}
 			if (stack.is(Items.ECHO_SHARD) && pl.getAbilities().instabuild) {
 				if (level instanceof ServerLevel sl) {
@@ -127,9 +128,9 @@ public class MazeWallBlock {
 					}
 					pl.sendSystemMessage(Component.literal(count + " blocks updated"));
 				}
-				return InteractionResult.SUCCESS;
+				return ItemInteractionResult.SUCCESS;
 			}
-			return InteractionResult.PASS;
+			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		}
 
 		private boolean update(BlockState state, ServerLevel level, BlockPos pos) {

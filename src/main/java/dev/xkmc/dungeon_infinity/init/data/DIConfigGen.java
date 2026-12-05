@@ -5,8 +5,6 @@ import dev.xkmc.dungeon_infinity.content.config.ColumnLayoutConfig;
 import dev.xkmc.dungeon_infinity.content.config.ShopConfig;
 import dev.xkmc.dungeon_infinity.content.config.TemplateConfig;
 import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
-import dev.xkmc.dungeon_infinity.init.reg.DIItems;
-import dev.xkmc.golemdungeons.init.reg.GDItems;
 import dev.xkmc.golemdungeons.init.reg.GDModifiers;
 import dev.xkmc.l2core.serial.config.ConfigDataProvider;
 import dev.xkmc.modulargolems.init.material.GolemWeaponType;
@@ -19,7 +17,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
@@ -36,7 +34,7 @@ public class DIConfigGen extends ConfigDataProvider {
 
 	public DIConfigGen(DataGenerator generator, CompletableFuture<HolderLookup.Provider> pvd) {
 		super(generator, pvd, "Golem Spawn Config");
-		this.pvd = pvd;
+		DIConfigGen.pvd = pvd;
 	}
 
 	public static <T> Holder<T> resolve(ResourceKey<T> key) {
@@ -47,12 +45,14 @@ public class DIConfigGen extends ConfigDataProvider {
 		}
 	}
 
-	private ItemStackTemplate ench(ResourceKey<Enchantment> key, int lv) {
-		var ench = pvd.getNow(null).getOrThrow(key);
+	private ItemStack ench(ResourceKey<Enchantment> key, int lv) {
+		var ench = pvd.getNow(null).holderOrThrow(key);
 		var mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
 		mutable.set(ench, lv);
-		return new ItemStackTemplate(Items.ENCHANTED_BOOK, DataComponentPatch.builder()
+		ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
+		stack.applyComponents(DataComponentPatch.builder()
 				.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable()).build());
+		return stack;
 	}
 
 	public void add(ConfigDataProvider.Collector map) {
@@ -235,29 +235,12 @@ public class DIConfigGen extends ConfigDataProvider {
 	// shops
 	public void genShop(ConfigDataProvider.Collector map) {
 
-		ItemStackTemplate heal = new ItemStackTemplate(Items.POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.HEALING))
-				.build());
-
-		ItemStackTemplate healsp = new ItemStackTemplate(Items.SPLASH_POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.HEALING))
-				.build());
-
-		ItemStackTemplate heal2 = new ItemStackTemplate(Items.POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_HEALING))
-				.build());
-
-		ItemStackTemplate heal2sp = new ItemStackTemplate(Items.SPLASH_POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_HEALING))
-				.build());
-
-		ItemStackTemplate regen = new ItemStackTemplate(Items.POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.REGENERATION))
-				.build());
-
-		ItemStackTemplate regensp = new ItemStackTemplate(Items.SPLASH_POTION, DataComponentPatch.builder()
-				.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.REGENERATION))
-				.build());
+		ItemStack heal = PotionContents.createItemStack(Items.POTION, Potions.HEALING);
+		ItemStack healsp = PotionContents.createItemStack(Items.SPLASH_POTION, Potions.HEALING);
+		ItemStack heal2 = PotionContents.createItemStack(Items.POTION, Potions.STRONG_HEALING);
+		ItemStack heal2sp = PotionContents.createItemStack(Items.SPLASH_POTION, Potions.STRONG_HEALING);
+		ItemStack regen = PotionContents.createItemStack(Items.POTION, Potions.REGENERATION);
+		ItemStack regensp = PotionContents.createItemStack(Items.SPLASH_POTION, Potions.REGENERATION);
 
 		var gispear = GolemItems.METALGOLEM_WEAPON[GolemWeaponType.SPEAR.ordinal()][VanillaGolemWeaponMaterial.IRON.ordinal()].get();
 		var giaxe = GolemItems.METALGOLEM_WEAPON[GolemWeaponType.AXE.ordinal()][VanillaGolemWeaponMaterial.IRON.ordinal()].get();
@@ -341,7 +324,7 @@ public class DIConfigGen extends ConfigDataProvider {
 				.add(24, Items.GOLDEN_APPLE, 1, 50, 1)
 				.end()
 				.addPool("consumable")
-				.add(1, GDItems.XP_PILL.get(), 1, 400, 64)
+//				.add(1, GDItems.XP_PILL.get(), 1, 400, 64) // 1.21.1 GD无经验相关道具
 				.add(1, Items.ARROW, 16, 200, 64)
 				.add(4, heal2, 100, 3)
 				.add(6, heal2sp, 100, 3)
@@ -416,7 +399,7 @@ public class DIConfigGen extends ConfigDataProvider {
 				.end()
 				.addPool("consumable")
 				.add(1, Items.ARROW, 16, 200, 64)
-				.add(4, GDItems.XP_PILL.get(), 4, 200, 64)
+//				.add(4, GDItems.XP_PILL.get(), 4, 200, 64) // 1.21.1 GD无经验相关道具
 				.add(4, heal2, 50, 3)
 				.add(6, heal2sp, 50, 3)
 				.add(6, regen, 50, 3)
@@ -501,7 +484,7 @@ public class DIConfigGen extends ConfigDataProvider {
 				.end()
 				.addPool("consumable")
 				.add(16, Items.ARROW, 64, 200, 64)
-				.add(8, GDItems.XP_CAPSULE.get(), 1, 200, 64)
+//				.add(8, GDItems.XP_CAPSULE.get(), 1, 200, 64) // 1.21.1 GD无经验相关道具
 				.add(4, heal2, 50, 3)
 				.add(6, heal2sp, 50, 3)
 				.add(6, regen, 50, 3)
@@ -584,7 +567,7 @@ public class DIConfigGen extends ConfigDataProvider {
 				.end()
 				.addPool("consumable")
 				.add(16, Items.ARROW, 64, 200, 64)
-				.add(8, GDItems.XP_CAPSULE.get(), 1, 200, 64)
+//				.add(8, GDItems.XP_CAPSULE.get(), 1, 200, 64) // 1.21.1 GD无经验相关道具
 				.add(4, heal2, 50, 3)
 				.add(6, heal2sp, 50, 3)
 				.add(6, regen, 50, 3)

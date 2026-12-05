@@ -17,19 +17,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Consumer;
 
 public class KeyOfAccess extends Item {
 
@@ -38,7 +37,7 @@ public class KeyOfAccess extends Item {
 	}
 
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		if (MazeHistory.inMazeDim(player)) {
 			if (player instanceof ServerPlayer sp)
 				MazeHistory.playerReturn(sp);
@@ -102,7 +101,7 @@ public class KeyOfAccess extends Item {
 	}
 
 	public static void performTeleport(LivingEntity e, ServerLevel level, double x, double y, double z) {
-		if (e.teleportTo(level, x, y, z, Set.of(), e.getYRot(), e.getXRot(), true)) {
+		if (e.teleportTo(level, x, y, z, Set.of(), e.getYRot(), e.getXRot())) {
 			if (!e.isFallFlying()) {
 				e.setDeltaMovement(e.getDeltaMovement().multiply(1.0, 0.0, 1.0));
 				e.setOnGround(true);
@@ -114,11 +113,11 @@ public class KeyOfAccess extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
-		builder.accept(DILang.ACCESS.get());
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag tooltipFlag) {
+		tooltip.add(DILang.ACCESS.get());
 		var pos = DIItems.POS.get(stack);
 		if (pos != null) {
-			builder.accept(DILang.ACCESS_POS.get(pos.getX(), pos.getY(), pos.getZ()));
+			tooltip.add(DILang.ACCESS_POS.get(pos.getX(), pos.getY(), pos.getZ()));
 		}
 	}
 

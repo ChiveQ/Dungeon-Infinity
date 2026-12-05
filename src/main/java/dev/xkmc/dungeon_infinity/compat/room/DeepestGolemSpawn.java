@@ -22,7 +22,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -81,7 +81,8 @@ public class DeepestGolemSpawn extends AbstractGolemSpawn {
 			var patch = DataComponentPatch.builder()
 					.set(DataComponents.ENCHANTMENTS, ench.toImmutable())
 					.build();
-			ItemStackTemplate bow = new ItemStackTemplate(GolemItems.NETHERITE_BOW.get(), patch);
+			ItemStack bow = new ItemStack(GolemItems.NETHERITE_BOW.get());
+			bow.applyComponents(patch);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_SHOULDER, new EquipmentConfig()
 					.add(EquipmentSlot.MAINHAND, 100, bow)
@@ -107,9 +108,10 @@ public class DeepestGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.FEET, 50, Items.NETHERITE_BOOTS, 30)
 			);
 
-			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.BODY, 50, Items.NETHERITE_HORSE_ARMOR)
-			);
+			// 1.21.1无下界合金马铠
+//			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
+//					.add(EquipmentSlot.BODY, 50, Items.NETHERITE_HORSE_ARMOR)
+//			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_DOG_ARMOR, new EquipmentConfig()
 					.add(EquipmentSlot.BODY, 30, Items.WOLF_ARMOR)
@@ -127,7 +129,8 @@ public class DeepestGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_RIDER_MELEE, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 200, Items.NETHERITE_SPEAR, 30)
+					// 1.21.1无矛
+//					.add(EquipmentSlot.MAINHAND, 200, Items.NETHERITE_SPEAR, 30)
 					.add(EquipmentSlot.MAINHAND, 100, Items.TRIDENT, 30)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 30)
 			);
