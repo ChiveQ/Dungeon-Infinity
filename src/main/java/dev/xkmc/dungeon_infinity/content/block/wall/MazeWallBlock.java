@@ -72,7 +72,7 @@ public class MazeWallBlock {
 	public static class Neighbor implements NeighborUpdateBlockMethod {
 
 		@Override
-		public void neighborChanged(Block self, BlockState state, Level level, BlockPos pos, Block nei_block, @Nullable Orientation orientation, boolean moving) {
+		public void neighborChanged(Block self, BlockState state, Level level, BlockPos pos, Block nei_block, BlockPos blockPos1, boolean moving) {
 			if (level.isClientSide())
 				return;
 			level.scheduleTick(pos, self, DELAY);

@@ -11,13 +11,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.redstone.Orientation;
-import org.jetbrains.annotations.Nullable;
 
 public class MazeFillerBlock implements NeighborUpdateBlockMethod, ScheduleTickBlockMethod {
 
 	@Override
-	public void neighborChanged(Block block, BlockState blockState, Level level, BlockPos blockPos, Block block1, @Nullable Orientation orientation, boolean b) {
+	public void neighborChanged(Block block, BlockState blockState, Level level, BlockPos blockPos, Block block1, BlockPos blockPos1, boolean b) {
 		if (level.isClientSide())
 			return;
 		level.scheduleTick(blockPos, block, 4);
