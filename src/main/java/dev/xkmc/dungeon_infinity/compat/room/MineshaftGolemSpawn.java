@@ -61,27 +61,27 @@ public class MineshaftGolemSpawn extends AbstractGolemSpawn {
 		// metal golem equipments
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_ARMOR_1, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 100)
+					.add(EquipmentSlot.HEAD, 100, Items.AIR)
 					.add(EquipmentSlot.HEAD, 20, GolemItems.GOLEMGUARD_HELMET, 20)
-					.add(EquipmentSlot.CHEST, 100)
+					.add(EquipmentSlot.CHEST, 100, Items.AIR)
 					.add(EquipmentSlot.CHEST, 20, GolemItems.GOLEMGUARD_CHESTPLATE, 20)
-					.add(EquipmentSlot.LEGS, 100)
+					.add(EquipmentSlot.LEGS, 100, Items.AIR)
 					.add(EquipmentSlot.LEGS, 20, GolemItems.GOLEMGUARD_SHINGUARD, 20)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_WEAPON_1, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 100)
+					.add(EquipmentSlot.MAINHAND, 100, Items.AIR)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.AXE), 10)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SWORD), 10)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SPEAR), 10)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_ARMOR_2, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 50)
+					.add(EquipmentSlot.HEAD, 50, Items.AIR)
 					.add(EquipmentSlot.HEAD, 100, GolemItems.GOLEMGUARD_HELMET, 30)
-					.add(EquipmentSlot.CHEST, 50)
+					.add(EquipmentSlot.CHEST, 50, Items.AIR)
 					.add(EquipmentSlot.CHEST, 100, GolemItems.GOLEMGUARD_CHESTPLATE, 30)
-					.add(EquipmentSlot.LEGS, 50)
+					.add(EquipmentSlot.LEGS, 50, Items.AIR)
 					.add(EquipmentSlot.LEGS, 100, GolemItems.GOLEMGUARD_SHINGUARD, 30)
 			);
 
@@ -96,14 +96,14 @@ public class MineshaftGolemSpawn extends AbstractGolemSpawn {
 		// humanoid armors
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_ARMOR_MISC, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 100)
-					.add(EquipmentSlot.CHEST, 100)
-					.add(EquipmentSlot.LEGS, 100)
-					.add(EquipmentSlot.FEET, 100)
-					.add(EquipmentSlot.HEAD, 100, Items.COPPER_HELMET, 10)
-					.add(EquipmentSlot.CHEST, 100, Items.COPPER_CHESTPLATE, 10)
-					.add(EquipmentSlot.LEGS, 100, Items.COPPER_LEGGINGS, 10)
-					.add(EquipmentSlot.FEET, 100, Items.COPPER_BOOTS, 10)
+					.add(EquipmentSlot.HEAD, 100, Items.AIR)
+					.add(EquipmentSlot.CHEST, 100, Items.AIR)
+					.add(EquipmentSlot.LEGS, 100, Items.AIR)
+					.add(EquipmentSlot.FEET, 100, Items.AIR)
+//					.add(EquipmentSlot.HEAD, 100, Items.COPPER_HELMET, 10)
+//					.add(EquipmentSlot.CHEST, 100, Items.COPPER_CHESTPLATE, 10)
+//					.add(EquipmentSlot.LEGS, 100, Items.COPPER_LEGGINGS, 10)
+//					.add(EquipmentSlot.FEET, 100, Items.COPPER_BOOTS, 10)
 					.add(EquipmentSlot.HEAD, 50, Items.IRON_HELMET, 15)
 					.add(EquipmentSlot.CHEST, 50, Items.IRON_CHESTPLATE, 15)
 					.add(EquipmentSlot.LEGS, 50, Items.IRON_LEGGINGS, 15)
@@ -133,7 +133,7 @@ public class MineshaftGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.BODY, 100)
+					.add(EquipmentSlot.BODY, 100, Items.AIR)
 					.add(EquipmentSlot.BODY, 30, Items.LEATHER_HORSE_ARMOR)
 					.add(EquipmentSlot.BODY, 40, Items.IRON_HORSE_ARMOR)
 					.add(EquipmentSlot.BODY, 30, Items.GOLDEN_HORSE_ARMOR)
@@ -157,15 +157,15 @@ public class MineshaftGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.MAINHAND, 50, Items.IRON_PICKAXE, 10)
 					.add(EquipmentSlot.MAINHAND, 150, Items.TRIDENT, 10)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 10)
-					.add(EquipmentSlot.OFFHAND, 100)
+					.add(EquipmentSlot.OFFHAND, 100, Items.AIR)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_RIDER_MELEE, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_SPEAR, 20)
-					.add(EquipmentSlot.MAINHAND, 200, Items.IRON_SPEAR, 20)
+//					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_SPEAR, 20)
+//					.add(EquipmentSlot.MAINHAND, 200, Items.IRON_SPEAR, 20)
 					.add(EquipmentSlot.MAINHAND, 100, Items.TRIDENT, 10)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 10)
-					.add(EquipmentSlot.OFFHAND, 50)
+					.add(EquipmentSlot.OFFHAND, 50, Items.AIR)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_BOW, new EquipmentConfig()

@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.alchemy.PotionContents;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +17,10 @@ public class PotionBuff extends MazeBuff {
 	public record PotionEntry(Holder<MobEffect> eff, int amp, int dur) {
 
 		public Component getDesc(int lv) {
-			MutableComponent line = PotionContents.getPotionDescription(eff, amp);
+			MutableComponent line = Component.translatable(eff.value().getDescriptionId());
+			if (amp > 0) {
+				line = Component.translatable("potion.withAmplifier", line, Component.translatable("potion.potency." + amp));
+			}
 			return Component.translatable("potion.withDuration", line, StringUtil.formatTickDuration(dur * lv, 20));
 		}
 

@@ -40,7 +40,7 @@ public class DIGolemEventHandlers {
 			var data = DIMeta.LOST.type().getOrCreate(player);
 			var list = player.level().getEntities(player, player.getBoundingBox().inflate(48, 16, 48));
 			for (var e : list) {
-				if (e instanceof AbstractGolemEntity<?, ?> golem && golem.getOwnerPlayer() == player) {
+				if (e instanceof AbstractGolemEntity<?, ?> golem && golem.getOwner() == player) {
 					data.add(golem.toItem(player));
 				}
 			}
@@ -73,7 +73,7 @@ public class DIGolemEventHandlers {
 		var center = list.isEmpty() ? event.getIns().holder.getBlockPos().offset(8, 3, 8) : list.getFirst();
 		for (var e : pl.level().getEntities(pl, pl.getBoundingBox().inflate(35, 16, 35))) {
 			if (e instanceof AbstractGolemEntity<?, ?> g) {
-				if (g.getOwnerPlayer() == pl) {
+				if (g.getOwner() == pl) {
 					LivingEntity root = null;
 					if (g.isPassenger()) {
 						if (g.getVehicle() instanceof AbstractGolemEntity<?, ?>) {

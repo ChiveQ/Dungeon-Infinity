@@ -42,10 +42,10 @@ public class EarlyGolemSpawn extends AbstractGolemSpawn {
 		// humanoid equipments
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_ARMOR_MISC, new EquipmentConfig()
-//					.add(EquipmentSlot.HEAD, 500)
-//					.add(EquipmentSlot.CHEST, 500)
-//					.add(EquipmentSlot.LEGS, 500)
-//					.add(EquipmentSlot.FEET, 500)
+					.add(EquipmentSlot.HEAD, 500, Items.AIR)
+					.add(EquipmentSlot.CHEST, 500, Items.AIR)
+					.add(EquipmentSlot.LEGS, 500, Items.AIR)
+					.add(EquipmentSlot.FEET, 500, Items.AIR)
 					// 1.21.1无铜甲
 //					.add(EquipmentSlot.HEAD, 50, Items.COPPER_HELMET, 0)
 //					.add(EquipmentSlot.CHEST, 50, Items.COPPER_CHESTPLATE, 0)

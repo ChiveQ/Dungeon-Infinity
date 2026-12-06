@@ -55,8 +55,7 @@ public class GolemSpawnTicker implements TrialTicker, MobSpawnTicker {
 	private @Nullable CustomBossEvent bar;
 
 	public CustomBossEvent makeBar() {
-		return new CustomBossEvent(UUID.randomUUID(), this.trial, GDLang.fromTrial(this.trial), () -> {
-		});
+		return new CustomBossEvent(this.trial, GDLang.fromTrial(this.trial));
 	}
 
 	@Override

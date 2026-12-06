@@ -58,16 +58,16 @@ public class StoneGolemSpawn extends AbstractGolemSpawn {
 		// metal golem equipments
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_ARMOR_1, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 100)
+					.add(EquipmentSlot.HEAD, 100, Items.AIR)
 					.add(EquipmentSlot.HEAD, 30, GolemItems.GOLEMGUARD_HELMET, 0)
-					.add(EquipmentSlot.CHEST, 100)
+					.add(EquipmentSlot.CHEST, 100, Items.AIR)
 					.add(EquipmentSlot.CHEST, 30, GolemItems.GOLEMGUARD_CHESTPLATE, 0)
-					.add(EquipmentSlot.LEGS, 100)
+					.add(EquipmentSlot.LEGS, 100, Items.AIR)
 					.add(EquipmentSlot.LEGS, 30, GolemItems.GOLEMGUARD_SHINGUARD, 0)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_LARGE_WEAPON_1, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 100)
+					.add(EquipmentSlot.MAINHAND, 100, Items.AIR)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.AXE), 0)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SWORD), 0)
 					.add(EquipmentSlot.MAINHAND, 50, getWeapon(VanillaGolemWeaponMaterial.IRON, GolemWeaponType.SPEAR), 0)
@@ -77,14 +77,15 @@ public class StoneGolemSpawn extends AbstractGolemSpawn {
 		// humanoid armors
 		{
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_ARMOR_MISC, new EquipmentConfig()
-					.add(EquipmentSlot.HEAD, 500)
-					.add(EquipmentSlot.CHEST, 500)
-					.add(EquipmentSlot.LEGS, 500)
-					.add(EquipmentSlot.FEET, 500)
-					.add(EquipmentSlot.HEAD, 100, Items.COPPER_HELMET, 0)
-					.add(EquipmentSlot.CHEST, 100, Items.COPPER_CHESTPLATE, 0)
-					.add(EquipmentSlot.LEGS, 100, Items.COPPER_LEGGINGS, 0)
-					.add(EquipmentSlot.FEET, 100, Items.COPPER_BOOTS, 0)
+					.add(EquipmentSlot.HEAD, 500, Items.AIR)
+					.add(EquipmentSlot.CHEST, 500, Items.AIR)
+					.add(EquipmentSlot.LEGS, 500, Items.AIR)
+					.add(EquipmentSlot.FEET, 500, Items.AIR)
+					// 1.21.1无铜甲
+//					.add(EquipmentSlot.HEAD, 100, Items.COPPER_HELMET, 0)
+//					.add(EquipmentSlot.CHEST, 100, Items.COPPER_CHESTPLATE, 0)
+//					.add(EquipmentSlot.LEGS, 100, Items.COPPER_LEGGINGS, 0)
+//					.add(EquipmentSlot.FEET, 100, Items.COPPER_BOOTS, 0)
 					.add(EquipmentSlot.HEAD, 40, Items.IRON_HELMET, 0, 1)
 					.add(EquipmentSlot.CHEST, 40, Items.IRON_CHESTPLATE, 0, 1)
 					.add(EquipmentSlot.LEGS, 40, Items.IRON_LEGGINGS, 0, 1)
@@ -103,14 +104,14 @@ public class StoneGolemSpawn extends AbstractGolemSpawn {
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HORSE_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.BODY, 100)
+					.add(EquipmentSlot.BODY, 100, Items.AIR)
 					.add(EquipmentSlot.BODY, 30, Items.LEATHER_HORSE_ARMOR)
 					.add(EquipmentSlot.BODY, 40, Items.IRON_HORSE_ARMOR)
 					.add(EquipmentSlot.BODY, 30, Items.GOLDEN_HORSE_ARMOR)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_DOG_ARMOR, new EquipmentConfig()
-					.add(EquipmentSlot.BODY, 100)
+					.add(EquipmentSlot.BODY, 100, Items.AIR)
 					.add(EquipmentSlot.BODY, 30, Items.WOLF_ARMOR)
 			);
 
@@ -125,14 +126,15 @@ public class StoneGolemSpawn extends AbstractGolemSpawn {
 					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_SHOVEL, 0, 0)
 					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_PICKAXE, 0, 0)
 					.add(EquipmentSlot.OFFHAND, 20, Items.SHIELD, 0)
-					.add(EquipmentSlot.OFFHAND, 100)
+					.add(EquipmentSlot.OFFHAND, 100, Items.AIR)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_RIDER_MELEE, new EquipmentConfig()
-					.add(EquipmentSlot.MAINHAND, 200, Items.WOODEN_SPEAR, 0)
-					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_SPEAR, 0)
+					// 1.21.1无矛
+//					.add(EquipmentSlot.MAINHAND, 200, Items.WOODEN_SPEAR, 0)
+//					.add(EquipmentSlot.MAINHAND, 200, Items.STONE_SPEAR, 0)
 					.add(EquipmentSlot.OFFHAND, 100, Items.SHIELD, 10)
-					.add(EquipmentSlot.OFFHAND, 100)
+					.add(EquipmentSlot.OFFHAND, 100, Items.AIR)
 			);
 
 			map.add(GolemDungeons.ITEMS, ITEM_HUMANOID_BOW, new EquipmentConfig()

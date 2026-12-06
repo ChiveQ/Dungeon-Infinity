@@ -5,7 +5,8 @@ import dev.xkmc.l2menustacker.init.L2MSLangData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -16,7 +17,7 @@ public class DIShulkerEventHandlers {
 
 	@SubscribeEvent
 	public static void onTooltip(ItemTooltipEvent event) {
-		if (event.getItemStack().is(ItemTags.SHULKER_BOXES)) {
+		if (event.getItemStack().getItem() instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock) {
 			var cont = event.getItemStack().get(DataComponents.CONTAINER);
 			if (cont != null && cont.getSlots() > 0) {
 				event.getToolTip().removeIf(e -> e.getContents() instanceof TranslatableContents tr &&
