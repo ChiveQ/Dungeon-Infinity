@@ -3,10 +3,10 @@ package dev.xkmc.dungeon_infinity.content.chunkgen;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
+import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerChunkCache;
-import net.minecraft.util.Util;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.FixedBiomeSource;
@@ -88,7 +88,7 @@ public class MazeChunkGenerator extends EmptyChunkGenerator {
 		for (int i = 0; i < height.getHeight(); i++) {
 			states[i] = state;
 		}
-		return new NoiseColumn(height.getMinY(), states);
+		return new NoiseColumn(height.getMinBuildHeight(), states);
 	}
 
 }

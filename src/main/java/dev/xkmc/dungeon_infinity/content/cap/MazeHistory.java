@@ -18,7 +18,6 @@ import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -26,7 +25,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,16 +37,14 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 
 	public record RespawnData(ResourceLocation dim, BlockPos pos, float yaw, float pitch, boolean forced) {
 
-		public static @Nullable RespawnData of(ServerPlayer.@Nullable RespawnConfig config) {
-			if (config == null) return null;
-			var data = config.respawnData();
-			return new RespawnData(data.dimension().identifier(), data.pos(), data.yaw(), data.pitch(), config.forced());
+		public static @Nullable RespawnData of(ServerPlayer sp) {
+			BlockPos pos = sp.getRespawnPosition();
+			if (pos == null) return null;
+			return new RespawnData(sp.getRespawnDimension().location(), pos, sp.getRespawnAngle(), 0, sp.isRespawnForced());
 		}
 
-		public ServerPlayer.RespawnConfig config() {
-			return new ServerPlayer.RespawnConfig(new LevelData.RespawnData(new GlobalPos(
-					ResourceKey.create(Registries.DIMENSION, dim), pos
-			), yaw, pitch), forced);
+		public void apply(ServerPlayer sp, boolean sendMessage) {
+			sp.setRespawnPosition(ResourceKey.create(Registries.DIMENSION, dim), pos, yaw, forced, sendMessage);
 		}
 
 	}
@@ -85,12 +81,12 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 	public MazeBuffData buff = new MazeBuffData();
 
 	public static boolean inMazeDim(LivingEntity e) {
-		return e.level().dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier());
+		return e.level().dimension().equals(DIDimensionGen.DIMENSION_MAZE);
 	}
 
 	public static void markEntry(ServerPlayer sp) {
 		var data = DIMeta.HISTORY.type().getOrCreate(sp);
-		data.entryDim = sp.level().dimension().identifier();
+		data.entryDim = sp.level().dimension().location();
 		data.enterPos = sp.position();
 		data.whileInMaze(sp);
 	}
@@ -98,10 +94,10 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 	public static void playerReturn(ServerPlayer sp) {
 		var data = DIMeta.HISTORY.type().getOrCreate(sp);
 		var level = data.entryDim == null ? null :
-				sp.level().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, data.entryDim));
+				sp.serverLevel().getServer().getLevel(ResourceKey.create(Registries.DIMENSION, data.entryDim));
 		data.whileOutOfMaze(sp);
 		if (level == null || data.enterPos == null) {
-			TeleportTool.teleportHome(sp.level(), sp);
+			TeleportTool.teleportHome(sp.serverLevel(), sp);
 		} else {
 			var vec = data.enterPos;
 			KeyOfAccess.performTeleport(sp, level, vec.x, vec.y, vec.z);
@@ -148,7 +144,7 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 			return;
 		}
 		if (player instanceof ServerPlayer sp && activeMobRoom != null) {
-			var sec = MazeRoomData.get(sp.level(), SectionPos.of(activeMobRoom));
+			var sec = MazeRoomData.get(sp.serverLevel(), SectionPos.of(activeMobRoom));
 			if (sec != null && sec.isActive()) {
 				if (sec.getOrCreateActiveMobRoomInstance().contains(sp))
 					activeMobRoom = sp.blockPosition();
@@ -160,8 +156,8 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 		var pos = MazePos.map(player.blockPosition());
 		var ent = data.computeIfAbsent(pos.key(), k -> new Visit());
 		if (player instanceof ServerPlayer sp) {
-			if (sp.level().getChunkSource().getGenerator() instanceof MazeChunkGenerator maze) {
-				var dim = maze.getMaze(sp.level().getChunkSource().randomState());
+			if (sp.serverLevel().getChunkSource().getGenerator() instanceof MazeChunkGenerator maze) {
+				var dim = maze.getMaze(sp.serverLevel().getChunkSource().randomState());
 				int rad = dim.getVisibility(pos) / 2 + 1;
 				if (rad != radius) {
 					DungeonInfinity.HANDLER.toClientPlayer(new SetRadiusToClient(rad), sp);
@@ -171,7 +167,7 @@ public class MazeHistory extends PlayerCapabilityTemplate<MazeHistory> {
 		}
 		boolean visited = ent.visit(pos, getRadius());
 		if (player instanceof ServerPlayer sp) {
-			var sec = MazeRoomData.get(sp.level(), SectionPos.of(sp.blockPosition()));
+			var sec = MazeRoomData.get(sp.serverLevel(), SectionPos.of(sp.blockPosition()));
 			if (sec != null) {
 				sec.tick(ent, pos, sp);
 				if (sec.isActive()) {

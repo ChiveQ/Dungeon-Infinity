@@ -9,44 +9,42 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RespawnAnchorBlock;
-import net.minecraft.world.level.storage.LevelData;
 
 public class RespawnAnchorHelper {
 
 	public static void setSpawn(ServerPlayer sp, BlockPos pos) {
 		var state = sp.level().getBlockState(pos);
-		if (!state.is(Blocks.RESPAWN_ANCHOR) || !RespawnAnchorBlock.canSetSpawn(sp.level(), pos))
+		if (!state.is(Blocks.RESPAWN_ANCHOR) || !RespawnAnchorBlock.canSetSpawn(sp.level()))
 			return;
-		ServerPlayer.RespawnConfig prev = sp.getRespawnConfig();
-		ServerPlayer.RespawnConfig config = new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(sp.level().dimension(), pos, 0, 0), false);
-		if (prev == null || !prev.isSamePosition(config)) {
-			sp.setRespawnPosition(config, true);
+		var dim = sp.level().dimension();
+		BlockPos prevPos = sp.getRespawnPosition();
+		if (prevPos == null || !prevPos.equals(pos) || !sp.getRespawnDimension().equals(dim)) {
+			sp.setRespawnPosition(dim, pos, 0, false, true);
 			sp.level().playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
 	}
 
 	public static void recharge(ServerPlayer sp) {
-		var config = sp.getRespawnConfig();
-		if (config == null) return;
-		var data = config.respawnData();
-		if (!data.dimension().identifier().equals(sp.level().dimension().identifier())) return;
-		if (data.pos().distManhattan(sp.blockPosition()) > 8) return;
-		var state = sp.level().getBlockState(data.pos());
+		BlockPos pos = sp.getRespawnPosition();
+		if (pos == null) return;
+		if (!sp.getRespawnDimension().equals(sp.level().dimension())) return;
+		if (pos.distManhattan(sp.blockPosition()) > 8) return;
+		var state = sp.level().getBlockState(pos);
 		if (!state.is(Blocks.RESPAWN_ANCHOR)) return;
 		if (state.getValue(RespawnAnchorBlock.CHARGE) >= 4) return;
-		RespawnAnchorBlock.charge(sp, sp.level(), data.pos(), state);
+		RespawnAnchorBlock.charge(sp, sp.level(), pos, state);
 	}
 
 	public static void whileInMaze(MazeHistory data, ServerPlayer sp) {
-		var config = sp.getRespawnConfig();
-		if (config == null) return;
-		if (!config.respawnData().dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
-			sp.setRespawnPosition(null, false);
-			data.prevHome = MazeHistory.RespawnData.of(config);
+		BlockPos pos = sp.getRespawnPosition();
+		if (pos == null) return;
+		if (!sp.getRespawnDimension().equals(DIDimensionGen.DIMENSION_MAZE)) {
+			data.prevHome = MazeHistory.RespawnData.of(sp);
+			sp.setRespawnPosition(Level.OVERWORLD, null, 0, false, false);
 		} else {
-			var pos = config.respawnData().pos();
 			data.lastWaypoint = pos;
 			var mp = MazePos.map(pos);
 			var pmp = MazePos.map(sp.blockPosition());
@@ -59,12 +57,21 @@ public class RespawnAnchorHelper {
 	}
 
 	public static void whileOutOfMaze(MazeHistory data, ServerPlayer sp) {
-		var respawn = sp.getRespawnConfig();
-		if (respawn != null) {
-			if (respawn.respawnData().dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
-				sp.setRespawnPosition(data.prevHome == null ? null : data.prevHome.config(), false);
+		BlockPos pos = sp.getRespawnPosition();
+		if (pos != null) {
+			if (sp.getRespawnDimension().equals(DIDimensionGen.DIMENSION_MAZE)) {
+				if (data.prevHome == null) {
+					sp.setRespawnPosition(Level.OVERWORLD, null, 0, false, false);
+				} else {
+					data.prevHome.apply(sp, false);
+				}
+				data.prevHome = null;
+			} else if (data.prevHome != null) {
 				data.prevHome = null;
 			}
+		} else if (data.prevHome != null) {
+			data.prevHome.apply(sp, false);
+			data.prevHome = null;
 		}
 	}
 

@@ -10,9 +10,7 @@ import dev.xkmc.dungeon_infinity.init.data.DILang;
 import dev.xkmc.dungeon_infinity.init.reg.DIItems;
 import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -46,7 +44,7 @@ public class KeyOfAccess extends Item {
 
 		if (!(level instanceof ServerLevel sl))
 			return InteractionResultHolder.success(stack);
-		var target = sl.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, DIDimensionGen.LEVEL_MAZE.location()));
+		var target = sl.getServer().getLevel(DIDimensionGen.DIMENSION_MAZE);
 		if (target == null) return InteractionResultHolder.fail(stack);
 		var pos = DIItems.POS.get(stack);
 		if (pos == null) {
