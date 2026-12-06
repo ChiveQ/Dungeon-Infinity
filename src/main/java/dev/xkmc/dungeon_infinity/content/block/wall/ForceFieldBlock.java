@@ -1,22 +1,16 @@
 package dev.xkmc.dungeon_infinity.content.block.wall;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
-import com.tterrag.registrate.providers.generators.RegistrateItemModelGenerator;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import dev.xkmc.dungeon_infinity.content.cap.MazePos;
 import dev.xkmc.dungeon_infinity.init.reg.DIMeta;
 import dev.xkmc.l2modularblock.core.BlockTemplates;
 import dev.xkmc.l2modularblock.core.DelegateBlock;
+import dev.xkmc.l2modularblock.core.DelegateBlockImpl;
 import dev.xkmc.l2modularblock.core.VoxelBuilder;
 import dev.xkmc.l2modularblock.mult.PlacementBlockMethod;
-import dev.xkmc.l2modularblock.one.PathFindBlockMethod;
 import dev.xkmc.l2modularblock.one.ShapeBlockMethod;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,19 +20,29 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import org.jetbrains.annotations.Nullable;
 
-import static net.minecraft.client.data.models.BlockModelGenerators.ROTATION_FACING;
-import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+public class ForceFieldBlock implements PlacementBlockMethod, ShapeBlockMethod {
 
-public class ForceFieldBlock implements PlacementBlockMethod, ShapeBlockMethod, PathFindBlockMethod {
+	public static DelegateBlock createBlock(BlockBehaviour.Properties p) {
+		return new DelegateBlockImpl(p, BlockTemplates.ALL_DIRECTION, new ForceFieldBlock()) {
+			@Override
+			protected boolean isPathfindable(BlockState state, PathComputationType type) {
+				return true;
+			}
+		};
+	}
 
 	public static VoxelShape[] SHAPES = new VoxelShape[6];
 
@@ -69,7 +73,7 @@ public class ForceFieldBlock implements PlacementBlockMethod, ShapeBlockMethod, 
 				}
 			}
 			var cen = e.position().subtract(pos.getCenter()).multiply(1, 0, 1);
-			var dir = state.getValue(BlockStateProperties.FACING).getUnitVec3();
+			var dir = Vec3.atLowerCornerOf(state.getValue(BlockStateProperties.FACING).getNormal());
 			return cen.dot(dir) > 0 ? Shapes.block() : Shapes.empty();
 		}
 		return SHAPES[state.getValue(BlockStateProperties.FACING).ordinal()];
@@ -80,22 +84,23 @@ public class ForceFieldBlock implements PlacementBlockMethod, ShapeBlockMethod, 
 		return SHAPES[state.getValue(BlockStateProperties.FACING).ordinal()];
 	}
 
-	@Override
-	public boolean isPathfindable(BlockState state, PathComputationType type) {
-		return true;
-	}
-
 	public static class Model {
 
-		public static void buildModel(DataGenContext<Block, DelegateBlock> ctx, RegistrateBlockModelGenerator pvd) {
-			MultiVariant skinless = plainVariant(ModelTemplates.SINGLE_FACE.create(ctx.get(),
-					TextureMapping.defaultTexture(ctx.get()), pvd.modelOutput));
-			pvd.blockStateOutput.accept(MultiVariantGenerator.dispatch(ctx.get(), skinless)
-					.with(ROTATION_FACING));
+		public static void buildModel(DataGenContext<Block, DelegateBlock> ctx, RegistrateBlockstateProvider pvd) {
+			ModelFile model = pvd.models().singleTexture(ctx.getName(),
+					pvd.mcLoc("block/template_single_face"), pvd.modLoc("block/" + ctx.getName()));
+			pvd.getVariantBuilder(ctx.get()).forAllStates(state -> {
+				Direction dir = state.getValue(BlockStateProperties.FACING);
+				return ConfiguredModel.builder()
+						.modelFile(model)
+						.rotationX(dir == Direction.DOWN ? 90 : dir == Direction.UP ? 270 : 0)
+						.rotationY(dir.getAxis().isVertical() ? 0 : (((int) dir.toYRot()) + 180) % 360)
+						.build();
+			});
 		}
 
-		public static void buildItem(DataGenContext<Item, BlockItem> ctx, RegistrateItemModelGenerator pvd) {
-			pvd.itemModelOutput.accept(ctx.get(), ItemModelUtils.plainModel(TexturedModel.CUBE.createWithSuffix(ctx.get().getBlock(), "_inventory", pvd.modelOutput)));
+		public static void buildItem(DataGenContext<Item, BlockItem> ctx, RegistrateItemModelProvider pvd) {
+			pvd.cubeAll(ctx.getName(), pvd.modLoc("block/" + ctx.getName()));
 		}
 	}
 

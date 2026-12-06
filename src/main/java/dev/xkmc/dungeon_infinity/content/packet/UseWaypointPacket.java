@@ -20,7 +20,7 @@ public record UseWaypointPacket(MazePos pos) implements SerialPacketBase<UseWayp
 			int z = e % 400;
 			if (pos.px() / 16 == x / 16 && pos.pz() / 16 == z / 16) {
 				var p = pos.toPos(y + 1).getBottomCenter();
-				TeleportTool.performTeleport(sp, sp.level(), p.x, p.y, p.z, sp.getYRot(), sp.getXRot());
+				TeleportTool.performTeleport(sp, sp.serverLevel(), p.x, p.y, p.z, sp.getYRot(), sp.getXRot());
 				RespawnAnchorHelper.setSpawn(sp, pos.toPos(y));
 				return;
 			}

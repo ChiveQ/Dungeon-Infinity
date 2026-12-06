@@ -9,17 +9,17 @@ import dev.xkmc.modulargolems.content.item.data.GolemHolderMaterial;
 import dev.xkmc.modulargolems.content.item.golem.GolemHolder;
 import dev.xkmc.modulargolems.init.ModularGolems;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
-import net.minecraft.advancements.criterion.BlockPredicate;
+import net.minecraft.advancements.critereon.BlockPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Unit;
 import net.minecraft.world.item.AdventureModePredicate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -42,17 +42,15 @@ public class DILootProvider {
 	}
 
 	private static LootPoolEntryContainer.Builder<?> mineable(RegistrateLootTableProvider pvd, Item item, Block... blocks) {
-		var blockReg = pvd.getProvider().lookup(Registries.BLOCK).orElseThrow();
 		return LootItem.lootTableItem(item).apply(SetComponentsFunction.setComponent(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(
-				BlockPredicate.Builder.block().of(blockReg, blocks).build()
-		)))).apply(SetComponentsFunction.setComponent(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+				BlockPredicate.Builder.block().of(blocks).build()
+		), true))).apply(SetComponentsFunction.setComponent(DataComponents.UNBREAKABLE, new Unbreakable(true)));
 	}
 
 	private static LootPoolEntryContainer.Builder<?> mineable(RegistrateLootTableProvider pvd, Item item, TagKey<Block> blocks) {
-		var blockReg = pvd.getProvider().lookup(Registries.BLOCK).orElseThrow();
 		return LootItem.lootTableItem(item).apply(SetComponentsFunction.setComponent(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(
-				BlockPredicate.Builder.block().of(blockReg, blocks).build()
-		)))).apply(SetComponentsFunction.setComponent(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+				BlockPredicate.Builder.block().of(blocks).build()
+		), true))).apply(SetComponentsFunction.setComponent(DataComponents.UNBREAKABLE, new Unbreakable(true)));
 	}
 
 	public static LootPoolEntryContainer.Builder<?> getGolem(GolemHolder<?, ?> holder, ResourceLocation rl) {

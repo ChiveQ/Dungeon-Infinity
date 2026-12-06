@@ -24,10 +24,10 @@ public class DIMeta {
 	public static final AttVal.PlayerVal<LostAndFoundData> LOST = ATT.player("lost_and_found", LostAndFoundData.class, LostAndFoundData::new, PlayerCapabilityNetworkHandler::new);
 
 	public static final AttVal.CapVal<LevelChunk, MazeRoomData> ROOM = ATT.entity("room", MazeRoomData.class, MazeRoomData::new, LevelChunk.class,
-			e -> e.getLevel().dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier()));
+			e -> e.getLevel().dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location()));
 
 	public static final AttVal.CapVal<Level, MazeLevelData> ACTIVE = ATT.entity("maze_level_data", MazeLevelData.class, MazeLevelData::new, Level.class,
-			e -> e.dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier()));
+			e -> e.dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location()));
 
 	public static final MenuEntry<VirtualShulkerMenu> SHULKER = DungeonInfinity.REGISTRATE.menu("shulker", VirtualShulkerMenu::fromNetwork, () -> VirtualShulkerScreen::new).register();
 

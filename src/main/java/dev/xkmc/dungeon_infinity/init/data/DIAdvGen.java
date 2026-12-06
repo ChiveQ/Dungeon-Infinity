@@ -6,17 +6,15 @@ import dev.xkmc.dungeon_infinity.content.trigger.EnterRoomTrigger;
 import dev.xkmc.dungeon_infinity.init.DungeonInfinity;
 import dev.xkmc.dungeon_infinity.init.reg.DIItems;
 import dev.xkmc.l2core.serial.advancements.AdvancementGenerator;
-import dev.xkmc.l2core.serial.advancements.CriterionBuilder;
 import net.minecraft.world.item.Items;
 
-import static dev.xkmc.l2core.serial.advancements.CriterionBuilder.Provider.one;
+import static dev.xkmc.l2core.serial.advancements.CriterionBuilder.one;
 
 public class DIAdvGen {
 
 	public static void genAdv(RegistrateAdvancementProvider pvd) {
 		var gen = new AdvancementGenerator(pvd, DungeonInfinity.MODID);
 		var tab = gen.new TabBuilder("main");
-		var helper = new CriterionBuilder.Provider(pvd.getProvider());
 		var root = tab.root("visit", DIItems.KEY_OF_ACCESS.asItem(), one(EnterRoomTrigger.none().build()),
 				"Welcome to Dungeon Infinity", "Visit the maze").add(new RewardBuilder(0, DILootProvider.ENTRY));
 		root.create("visit_100", Items.STONE, one(EnterRoomTrigger.total(100).build()),

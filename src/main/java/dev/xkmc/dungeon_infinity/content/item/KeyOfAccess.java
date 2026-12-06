@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -38,17 +37,17 @@ public class KeyOfAccess extends Item {
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
 		if (MazeHistory.inMazeDim(player)) {
 			if (player instanceof ServerPlayer sp)
 				MazeHistory.playerReturn(sp);
-			return InteractionResult.SUCCESS;
+			return InteractionResultHolder.success(stack);
 		}
 
 		if (!(level instanceof ServerLevel sl))
-			return InteractionResult.SUCCESS;
-		ItemStack stack = player.getItemInHand(hand);
-		var target = sl.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, DIDimensionGen.LEVEL_MAZE.identifier()));
-		if (target == null) return InteractionResult.FAIL;
+			return InteractionResultHolder.success(stack);
+		var target = sl.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, DIDimensionGen.LEVEL_MAZE.location()));
+		if (target == null) return InteractionResultHolder.fail(stack);
 		var pos = DIItems.POS.get(stack);
 		if (pos == null) {
 			var r = player.getRandom();
@@ -96,8 +95,8 @@ public class KeyOfAccess extends Item {
 				data.buff.sync(sp);
 			}
 		}
-		player.getCooldowns().addCooldown(stack, 100);
-		return InteractionResult.SUCCESS;
+		player.getCooldowns().addCooldown(this, 100);
+		return InteractionResultHolder.success(stack);
 	}
 
 	public static void performTeleport(LivingEntity e, ServerLevel level, double x, double y, double z) {

@@ -1,20 +1,13 @@
 package dev.xkmc.dungeon_infinity.content.block.wall;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
-import com.tterrag.registrate.providers.generators.RegistrateItemModelGenerator;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 import dev.xkmc.dungeon_infinity.init.data.DITagGen;
 import dev.xkmc.l2modularblock.core.DelegateBlock;
 import dev.xkmc.l2modularblock.mult.*;
 import dev.xkmc.l2modularblock.one.MirrorRotateBlockMethod;
 import dev.xkmc.l2modularblock.one.SpecialDropBlockMethod;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TexturedModel;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -38,14 +31,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
-
-import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 public class MazeWallBlock {
 
@@ -245,28 +236,28 @@ public class MazeWallBlock {
 
 	public static class Model {
 
-		public static void buildModel(DataGenContext<Block, DelegateBlock> ctx, RegistrateBlockModelGenerator pvd) {
-			MultiVariant skin = plainVariant(ModelTemplates.SINGLE_FACE.create(ctx.get(),
-					TextureMapping.defaultTexture(ctx.get()), pvd.modelOutput));
-			MultiVariant skinless = plainVariant(ModelTemplates.SINGLE_FACE.create(pvd.modLoc("block/mazestone_in"),
-					TextureMapping.defaultTexture(new Material(pvd.modLoc("block/mazestone_in"))), pvd.modelOutput));
-			pvd.blockStateOutput.accept(MultiPartGenerator.multiPart(ctx.get())
-					.with(condition().term(BlockStateProperties.NORTH, false), skin)
-					.with(condition().term(BlockStateProperties.EAST, false), skin.with(Y_ROT_90).with(UV_LOCK))
-					.with(condition().term(BlockStateProperties.SOUTH, false), skin.with(Y_ROT_180).with(UV_LOCK))
-					.with(condition().term(BlockStateProperties.WEST, false), skin.with(Y_ROT_270).with(UV_LOCK))
-					.with(condition().term(BlockStateProperties.UP, false), skin.with(X_ROT_270).with(UV_LOCK))
-					.with(condition().term(BlockStateProperties.DOWN, false), skin.with(X_ROT_90).with(UV_LOCK))
-					.with(condition().term(BlockStateProperties.NORTH, true), skinless)
-					.with(condition().term(BlockStateProperties.EAST, true), skinless.with(Y_ROT_90))
-					.with(condition().term(BlockStateProperties.SOUTH, true), skinless.with(Y_ROT_180))
-					.with(condition().term(BlockStateProperties.WEST, true), skinless.with(Y_ROT_270))
-					.with(condition().term(BlockStateProperties.UP, true), skinless.with(X_ROT_270))
-					.with(condition().term(BlockStateProperties.DOWN, true), skinless.with(X_ROT_90)));
+		public static void buildModel(DataGenContext<Block, DelegateBlock> ctx, RegistrateBlockstateProvider pvd) {
+			ModelFile skin = pvd.models().singleTexture(ctx.getName(),
+					pvd.mcLoc("block/template_single_face"), pvd.modLoc("block/" + ctx.getName()));
+			ModelFile skinless = pvd.models().singleTexture("mazestone_in",
+					pvd.mcLoc("block/template_single_face"), pvd.modLoc("block/mazestone_in"));
+			pvd.getMultipartBuilder(ctx.get())
+					.part().modelFile(skin).addModel().condition(BlockStateProperties.NORTH, false).end()
+					.part().modelFile(skin).rotationY(90).uvLock(true).addModel().condition(BlockStateProperties.EAST, false).end()
+					.part().modelFile(skin).rotationY(180).uvLock(true).addModel().condition(BlockStateProperties.SOUTH, false).end()
+					.part().modelFile(skin).rotationY(270).uvLock(true).addModel().condition(BlockStateProperties.WEST, false).end()
+					.part().modelFile(skin).rotationX(270).uvLock(true).addModel().condition(BlockStateProperties.UP, false).end()
+					.part().modelFile(skin).rotationX(90).uvLock(true).addModel().condition(BlockStateProperties.DOWN, false).end()
+					.part().modelFile(skinless).addModel().condition(BlockStateProperties.NORTH, true).end()
+					.part().modelFile(skinless).rotationY(90).addModel().condition(BlockStateProperties.EAST, true).end()
+					.part().modelFile(skinless).rotationY(180).addModel().condition(BlockStateProperties.SOUTH, true).end()
+					.part().modelFile(skinless).rotationY(270).addModel().condition(BlockStateProperties.WEST, true).end()
+					.part().modelFile(skinless).rotationX(270).addModel().condition(BlockStateProperties.UP, true).end()
+					.part().modelFile(skinless).rotationX(90).addModel().condition(BlockStateProperties.DOWN, true).end();
 		}
 
-		public static void buildItem(DataGenContext<Item, BlockItem> ctx, RegistrateItemModelGenerator pvd) {
-			pvd.itemModelOutput.accept(ctx.get(), ItemModelUtils.plainModel(TexturedModel.CUBE.createWithSuffix(ctx.get().getBlock(), "_inventory", pvd.modelOutput)));
+		public static void buildItem(DataGenContext<Item, BlockItem> ctx, RegistrateItemModelProvider pvd) {
+			pvd.cubeAll(ctx.getName(), pvd.modLoc("block/" + ctx.getName()));
 		}
 	}
 

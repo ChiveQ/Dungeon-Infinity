@@ -28,11 +28,11 @@ public class DITagGen {
 	}
 
 	public static void genBlockTags(RegistrateTagsProvider.IntrinsicImpl<Block> pvd) {
-		pvd.tag(MAZE_STONE_AFFINITIVE).add(Blocks.BEDROCK, Blocks.BARRIER, Blocks.STRUCTURE_VOID);
-		pvd.tag(FORCEFIELD_CANNOT_REPLACE).add(Blocks.BEDROCK, Blocks.BARRIER, Blocks.COMMAND_BLOCK, Blocks.CHAIN_COMMAND_BLOCK, Blocks.REPEATING_COMMAND_BLOCK);
+		pvd.addTag(MAZE_STONE_AFFINITIVE).add(Blocks.BEDROCK, Blocks.BARRIER, Blocks.STRUCTURE_VOID);
+		pvd.addTag(FORCEFIELD_CANNOT_REPLACE).add(Blocks.BEDROCK, Blocks.BARRIER, Blocks.COMMAND_BLOCK, Blocks.CHAIN_COMMAND_BLOCK, Blocks.REPEATING_COMMAND_BLOCK);
 	}
 
 	public static void genItemTags(RegistrateItemTagsProvider pvd) {
-		pvd.tag(ALWAYS_KEEP).addTag(MGTagGen.GOLEM_INTERACT);
+		pvd.addTag(ALWAYS_KEEP).addTag(MGTagGen.GOLEM_INTERACT);
 	}
 }

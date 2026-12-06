@@ -35,8 +35,8 @@ public class MerchantBlockEntity extends BaseBlockEntity implements TickableBloc
 	public void setType(String type) {
 		this.type = type;
 		sync();
-		if (prevMerchant != null && level != null) {
-			var prev = level.getEntity(prevMerchant);
+		if (prevMerchant != null && level instanceof ServerLevel sl) {
+			var prev = sl.getEntity(prevMerchant);
 			if (prev != null) {
 				prev.discard();
 			}
@@ -69,7 +69,7 @@ public class MerchantBlockEntity extends BaseBlockEntity implements TickableBloc
 		if (prevMerchant != null) {
 			var sp = hasPlayerNearby(level, 48);
 			if (sp == null || !MazeHistory.inMazeDim(sp)) {
-				var prev = level.getEntity(prevMerchant);
+				var prev = sl.getEntity(prevMerchant);
 				if (prev != null) {
 					prev.discard();
 				}
@@ -87,10 +87,10 @@ public class MerchantBlockEntity extends BaseBlockEntity implements TickableBloc
 		setChanged();
 		var pos = getBlockPos().above().getCenter();
 		if (prevMerchant != null) {
-			var prev = level.getEntity(prevMerchant);
+			var prev = sl.getEntity(prevMerchant);
 			if (prev instanceof Merchant) {
 				if (prev.position().distanceTo(pos) > 10)
-					prev.snapTo(pos);
+					prev.moveTo(pos);
 				nextSpawnTime = time + 200;
 				return;
 			} else if (prev != null) {
@@ -101,7 +101,7 @@ public class MerchantBlockEntity extends BaseBlockEntity implements TickableBloc
 		nextSpawnTime = time + 1200;
 		var merchant = MerchantBlock.summonMerchant(sl, sp, getBlockPos(), type);
 		if (merchant == null) return;
-		merchant.snapTo(pos);
+		merchant.moveTo(pos);
 		sl.addFreshEntity(merchant);
 		prevMerchant = merchant.getUUID();
 	}

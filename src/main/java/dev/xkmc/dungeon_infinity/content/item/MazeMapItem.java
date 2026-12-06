@@ -36,7 +36,8 @@ public class MazeMapItem extends Item {
 
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity owner, int slot, boolean bool) {
-		if (!level.isClientSide() && owner instanceof Player && level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
+		if (!level.isClientSide() && owner instanceof Player &&
+				level.dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location())) {
 			ServerLevel sl = (ServerLevel)level;
 			var source = sl.getChunkSource();
 			var random = source.randomState();
@@ -55,7 +56,7 @@ public class MazeMapItem extends Item {
 		var level = context.getLevel();
 		var stack = context.getItemInHand();
 		boolean clickAnchor = level.getBlockState(context.getClickedPos()).is(Blocks.RESPAWN_ANCHOR);
-		if (level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
+		if (level.dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location())) {
 			var seed = stack.get(DIItems.SEED);
 			if (seed == null) return InteractionResult.FAIL;
 			if (level.isClientSide()) {
@@ -69,7 +70,7 @@ public class MazeMapItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		if (level.dimension().equals(DIDimensionGen.LEVEL_MAZE.registryKey())) {
+		if (level.dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location())) {
 			var seed = stack.get(DIItems.SEED);
 			if (seed == null) return InteractionResultHolder.fail(stack);
 			if (level.isClientSide()) {

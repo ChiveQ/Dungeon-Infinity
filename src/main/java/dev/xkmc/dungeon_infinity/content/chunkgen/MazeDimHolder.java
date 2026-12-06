@@ -35,7 +35,7 @@ public class MazeDimHolder {
 	}
 
 	public synchronized RegionStack get(int x, int z) {
-		return stacks.computeIfAbsent(ChunkPos.pack(x, z), k0 -> new RegionStack(x, z));
+		return stacks.computeIfAbsent(ChunkPos.asLong(x, z), k0 -> new RegionStack(x, z));
 	}
 
 	public int getCell(MazePos pos) {

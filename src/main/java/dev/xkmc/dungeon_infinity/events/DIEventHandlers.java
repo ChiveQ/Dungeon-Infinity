@@ -35,9 +35,7 @@ public class DIEventHandlers {
 	public static void levelTick(LevelTickEvent.Post event) {
 		if (DIMeta.ACTIVE.type().isProper(event.getLevel())) {
 			var active = DIMeta.ACTIVE.type().getExisting(event.getLevel());
-			if (active.isPresent()) {
-				active.get().tick(event.getLevel());
-			}
+            active.ifPresent(mazeLevelData -> mazeLevelData.tick(event.getLevel()));
 		}
 	}
 
@@ -64,7 +62,7 @@ public class DIEventHandlers {
 		var level = event.getLevel();
 		var stack = event.getItemStack();
 		if (stack.is(DIItems.MAP) && level.getBlockState(event.getPos()).is(Blocks.RESPAWN_ANCHOR)) {
-			if (level.dimension().identifier().equals(DIDimensionGen.LEVEL_MAZE.identifier())) {
+			if (level.dimension().location().equals(DIDimensionGen.LEVEL_MAZE.location())) {
 				var seed = stack.get(DIItems.SEED);
 				if (seed == null) return;
 				if (level.isClientSide()) {

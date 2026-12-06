@@ -26,10 +26,10 @@ public class ChunkFiller {
 
 	public void decorateChunk(MazeDimHolder maze, ChunkPos pos, WorldGenLevel level, ChunkAccess access, RandomState random, StructureTemplateManager templates) {
 		WorldgenRandom r = new WorldgenRandom(new XoroshiroRandomSource(RandomSupport.generateUniqueSeed()));
-		var col = maze.getColumn(pos.x(), pos.z());
+		var col = maze.getColumn(pos.x, pos.z);
 		for (int i = 0; i < col.length; i++) {
-			long seed = r.setDecorationSeed(level.getSeed(), pos.x(), pos.z());
-			var p = new BlockPos(pos.x() << 4, i << 4, pos.z() << 4);
+			long seed = r.setDecorationSeed(level.getSeed(), pos.x, pos.z);
+			var p = new BlockPos(pos.x << 4, i << 4, pos.z << 4);
 			fillCell(col[i], p, level, access, r, templates);
 		}
 	}

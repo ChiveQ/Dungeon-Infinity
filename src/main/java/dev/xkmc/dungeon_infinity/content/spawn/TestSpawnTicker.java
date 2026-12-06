@@ -50,7 +50,7 @@ public class TestSpawnTicker implements MobSpawnTicker {
 			if (!(e instanceof LivingEntity le)) continue;
 			if (le.level() != level || !le.isAlive()) continue;
 			if (!ins.contains(le))
-				le.snapTo(ins.holder.getBlockPos().offset(8, 3, 8).getCenter());
+				le.moveTo(ins.holder.getBlockPos().offset(8, 3, 8).getCenter());
 			mobs.add(le);
 		}
 		mobIds.clear();

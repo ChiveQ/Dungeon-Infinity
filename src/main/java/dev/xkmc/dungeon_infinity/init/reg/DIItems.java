@@ -23,9 +23,9 @@ import dev.xkmc.l2core.init.reg.simple.DCVal;
 import dev.xkmc.l2modularblock.core.BlockTemplates;
 import dev.xkmc.l2modularblock.core.DelegateBlock;
 import dev.xkmc.modulargolems.init.registrate.GolemItems;
-import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -60,23 +60,22 @@ public class DIItems {
 						DelegateBlock.newBaseBlock(p, MazeWallBlock.ALL_DIRE_STATE, MazeWallBlock.NEIGHBOR, MazeWallBlock.DROP))
 				.properties(p -> p.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
 						.strength(-1.0F, 3600000))
-				.blockstate(() -> MazeWallBlock.Model::buildModel)
-				.item().model(() -> MazeWallBlock.Model::buildItem).build()
+				.blockstate(MazeWallBlock.Model::buildModel)
+				.item().model(MazeWallBlock.Model::buildItem).build()
 				.tag(BlockTags.DRAGON_IMMUNE, BlockTags.WITHER_IMMUNE, DITagGen.MAZE_STONE_AFFINITIVE, DITagGen.FORCEFIELD_CANNOT_REPLACE)
 				.register();
 
 		FILLER = DungeonInfinity.REGISTRATE.block("filler", p ->
 						DelegateBlock.newBaseBlock(p, new MazeFillerBlock()))
-				.properties(p -> p.noCollision().noOcclusion().noLootTable())
+				.properties(p -> p.noCollission().noOcclusion().noLootTable())
 				.defaultBlockstate().simpleItem()
 				.register();
 
-		FORCEFIELD = DungeonInfinity.REGISTRATE.block("forcefield",
-						p -> DelegateBlock.newBaseBlock(p, BlockTemplates.ALL_DIRECTION, new ForceFieldBlock()))
+		FORCEFIELD = DungeonInfinity.REGISTRATE.block("forcefield", ForceFieldBlock::createBlock)
 				.properties(p -> p.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
 						.strength(-1.0F, 3600000).noLootTable().forceSolidOff().noOcclusion())
-				.blockstate(() -> ForceFieldBlock.Model::buildModel)
-				.item().model(() -> ForceFieldBlock.Model::buildItem).build()
+				.blockstate(ForceFieldBlock.Model::buildModel)
+				.item().model(ForceFieldBlock.Model::buildItem).build()
 				.tag(BlockTags.DRAGON_IMMUNE, BlockTags.WITHER_IMMUNE)
 				.register();
 
@@ -96,8 +95,11 @@ public class DIItems {
 
 		MERCHANT_BLOCK = DungeonInfinity.REGISTRATE.block("merchant_block", p ->
 						DelegateBlock.newBaseBlock(p.noLootTable(), new MerchantBlock(), MerchantBlock.TE))
-				.blockstate(() -> (ctx, pvd) ->
-						pvd.createTrivialBlock(ctx.get(), TexturedModel.CUBE_TOP_BOTTOM))
+				.blockstate((ctx, pvd) ->
+						pvd.simpleBlock(ctx.get(), pvd.models().cubeBottomTop(ctx.getName(),
+								pvd.modLoc("block/" + ctx.getName() + "_side"),
+								pvd.modLoc("block/" + ctx.getName() + "_bottom"),
+								pvd.modLoc("block/" + ctx.getName() + "_top"))))
 				.simpleItem()
 				.tag(BlockTags.MINEABLE_WITH_PICKAXE)
 				.register();
@@ -129,7 +131,7 @@ public class DIItems {
 				.tag(DITagGen.ALWAYS_KEEP)
 				.defaultModel()
 				.recipe((ctx, pvd) ->
-						pvd.shaped(RecipeCategory.MISC, ctx.get())
+						ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
 								.unlockedBy("has_" + ctx.getName(), DataIngredient.items(ctx.get()).getCriterion(pvd))
 								.pattern("C C").pattern("ABA").pattern("C C")
 								.define('C', Items.COPPER_INGOT)

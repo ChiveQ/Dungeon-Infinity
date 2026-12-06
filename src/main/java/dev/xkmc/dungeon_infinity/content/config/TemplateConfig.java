@@ -10,7 +10,7 @@ import dev.xkmc.l2serial.serialization.marker.SerialClass;
 import dev.xkmc.l2serial.serialization.marker.SerialField;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -134,14 +134,15 @@ public class TemplateConfig extends BaseConfig {
 				}
 			}
 			if (candidates.isEmpty()) return null;
-			WeightedList.Builder<Entry> builder = new WeightedList.Builder<>();
+			var builder = SimpleWeightedRandomList.<Entry>builder();
 			for (var e : candidates) {
-				builder.add(e, e.weight);
+				if (e.weight > 0) {
+					builder.add(e, e.weight);
+				}
 			}
-			var opt = builder.build().getRandom(rand);
-			if (opt.isEmpty()) return null;
-			return opt.get().id();
-		}
+			var opt = builder.build().getRandomValue(rand);
+            return opt.map(Entry::id).orElse(null);
+        }
 
 	}
 
@@ -189,7 +190,8 @@ public class TemplateConfig extends BaseConfig {
 		}
 
 		public int getRandom(int i, RandomSource rand) {
-			return data[i].weighted.getRandomOrThrow(rand);
+			return data[i].weighted.getRandomValue(rand)
+					.orElseThrow(() -> new IllegalStateException("Set " + room + " at style " + ids[i] + " has no weighted variants"));
 		}
 
 	}
@@ -199,7 +201,7 @@ public class TemplateConfig extends BaseConfig {
 		private final String room;
 		private final String[] ids;
 		private final TemplateData[] data;
-		private final WeightedList<Integer> weighted;
+		private final SimpleWeightedRandomList<Integer> weighted;
 		private final Map<String, Integer> revMap = new LinkedHashMap<>();
 
 		private CompiledRoom(String room, List<Pair<String, TemplateData>> list) {
@@ -208,11 +210,13 @@ public class TemplateConfig extends BaseConfig {
 			int n = list.size();
 			ids = new String[n];
 			data = new TemplateData[n];
-			var builder = WeightedList.<Integer>builder();
+			var builder = SimpleWeightedRandomList.<Integer>builder();
 			for (int i = 0; i < n; i++) {
 				ids[i] = list.get(i).getFirst();
 				data[i] = list.get(i).getSecond();
-				builder.add(i, data[i].weight());
+				if (data[i].weight() > 0) {
+					builder.add(i, data[i].weight());
+				}
 				revMap.put(ids[i], i);
 			}
 			weighted = builder.build();
