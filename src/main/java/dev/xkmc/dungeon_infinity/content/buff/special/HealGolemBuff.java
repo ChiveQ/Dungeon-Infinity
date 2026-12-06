@@ -19,12 +19,14 @@ public class HealGolemBuff extends MazeBuff {
 	public void onDefeat(ServerPlayer sp, int lv, int size) {
 		for (var e : sp.level().getEntities(sp, sp.getBoundingBox().inflate(35, 16, 35))) {
 			if (e instanceof AbstractGolemEntity<?, ?> g) {
-				if (g.getOwnerPlayer() == sp) {
+				if (g.getOwner() == sp) {
 					g.repair(g.getMaxHealth() * 0.25f * lv);
 				}
 			}
 		}
-		for (var e : sp.getInventory()) {
+		var inv = sp.getInventory();
+		for (int i = 0; i < inv.getContainerSize(); i++) {
+			var e = inv.getItem(i);
 			if (e.getItem() instanceof GolemHolder<?, ?>) {
 				float mhp = GolemHolder.getMaxHealth(e);
 				if (mhp < 0) continue;

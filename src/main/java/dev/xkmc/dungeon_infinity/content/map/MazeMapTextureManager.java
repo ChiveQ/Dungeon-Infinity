@@ -11,11 +11,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 
 public class MazeMapTextureManager implements AutoCloseable {
 
 	public static MazeMapTextureManager get() {
-		return ((MapTextureManagerProvider) (Minecraft.getInstance().getMapTextureManager())).dungeon_infinity$getMazeData();
+		return ((MapTextureManagerProvider) (Minecraft.getInstance().gameRenderer.getMapRenderer())).dungeon_infinity$getMazeData();
 	}
 
 	private final Long2ObjectMap<MazeLevelMapSet> dims = new Long2ObjectOpenHashMap<>();
@@ -70,6 +71,12 @@ public class MazeMapTextureManager implements AutoCloseable {
 			for (var e : detail.values())
 				e.close();
 			detail.clear();
+			for (var e : path.values())
+				e.close();
+			path.clear();
+			for (var e : fog.values())
+				e.close();
+			fog.clear();
 		}
 
 	}
@@ -93,7 +100,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 			w = 25;
 			h = 25;
 			data = new int[128][128];
-			this.texture = new DynamicTexture(() -> "Maze Map " + pos, 128, 128, true);
+			this.texture = new DynamicTexture(128, 128, true);
 			this.id = DungeonInfinity.loc("maze_map/" + Long.toUnsignedString(pos.key(), 16));
 			Minecraft.getInstance().getTextureManager().register(id, texture);
 		}
@@ -121,7 +128,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 
 			for (int y = 0; y < 128; y++) {
 				for (int x = 0; x < 128; x++) {
-					pixels.setPixel(x, y, data[x][y]);
+					pixels.setPixelRGBA(x, y, FastColor.ABGR32.fromArgb32(data[x][y]));
 				}
 			}
 
@@ -151,7 +158,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 			w = 25;
 			h = 25;
 			data = new int[128][128];
-			this.texture = new DynamicTexture(() -> "Path Map " + pos, 128, 128, true);
+			this.texture = new DynamicTexture(128, 128, true);
 			this.id = DungeonInfinity.loc("path_map/" + Long.toUnsignedString(pos.key(), 16));
 			Minecraft.getInstance().getTextureManager().register(id, texture);
 		}
@@ -184,7 +191,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 
 			for (int y = 0; y < 128; y++) {
 				for (int x = 0; x < 128; x++) {
-					pixels.setPixel(x, y, data[x][y]);
+					pixels.setPixelRGBA(x, y, FastColor.ABGR32.fromArgb32(data[x][y]));
 				}
 			}
 
@@ -214,7 +221,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 			w = 25;
 			h = 25;
 			data = new int[32][32];
-			this.texture = new DynamicTexture(() -> "Maze Fog " + pos, 32, 32, true);
+			this.texture = new DynamicTexture(32, 32, true);
 			this.id = DungeonInfinity.loc("maze_fog/" + Long.toUnsignedString(pos.key(), 16));
 			Minecraft.getInstance().getTextureManager().register(id, texture);
 		}
@@ -225,7 +232,7 @@ public class MazeMapTextureManager implements AutoCloseable {
 			NativeImage pixels = this.texture.getPixels();
 			for (int y = 0; y < 25; y++) {
 				for (int x = 0; x < 25; x++) {
-					pixels.setPixel(x, y, visit.isVisible(x, y) ? 0 : 0xff7f7f7f);
+					pixels.setPixelRGBA(x, y, visit.isVisible(x, y) ? 0 : FastColor.ABGR32.fromArgb32(0xff7f7f7f));
 				}
 			}
 			this.texture.upload();
