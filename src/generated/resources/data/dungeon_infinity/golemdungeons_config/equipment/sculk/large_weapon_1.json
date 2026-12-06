@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:diamond_golem_axe"
         },
         "weight": 100
@@ -14,6 +15,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:diamond_golem_sword"
         },
         "weight": 100
@@ -22,6 +24,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:diamond_golem_spear"
         },
         "weight": 100

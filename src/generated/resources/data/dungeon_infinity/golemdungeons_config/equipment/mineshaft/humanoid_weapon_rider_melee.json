@@ -4,24 +4,9 @@
     "MAINHAND": [
       {
         "dropChance": 0.085,
-        "enchantLevel": 20,
-        "stack": {
-          "id": "minecraft:stone_spear"
-        },
-        "weight": 200
-      },
-      {
-        "dropChance": 0.085,
-        "enchantLevel": 20,
-        "stack": {
-          "id": "minecraft:iron_spear"
-        },
-        "weight": 200
-      },
-      {
-        "dropChance": 0.085,
         "enchantLevel": 10,
         "stack": {
+          "count": 1,
           "id": "minecraft:trident"
         },
         "weight": 100
@@ -32,13 +17,15 @@
         "dropChance": 0.085,
         "enchantLevel": 10,
         "stack": {
+          "count": 1,
           "id": "minecraft:shield"
         },
         "weight": 100
       },
       {
-        "dropChance": 0.0,
+        "dropChance": 0.085,
         "enchantLevel": 0,
+        "stack": {},
         "weight": 50
       }
     ]

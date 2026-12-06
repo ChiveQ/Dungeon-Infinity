@@ -17,6 +17,7 @@
       "translate": "advancements.dungeon_infinity.main.conquerer.description"
     },
     "icon": {
+      "count": 1,
       "id": "minecraft:sculk_shrieker"
     },
     "title": {

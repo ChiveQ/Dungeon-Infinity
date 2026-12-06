@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:crossbow"
         },
         "weight": 100
@@ -16,6 +17,7 @@
         "dropChance": 0.0,
         "enchantLevel": 2,
         "stack": {
+          "count": 1,
           "id": "minecraft:firework_rocket"
         },
         "weight": 100

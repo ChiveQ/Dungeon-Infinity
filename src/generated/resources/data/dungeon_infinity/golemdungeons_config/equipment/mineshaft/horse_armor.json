@@ -3,14 +3,16 @@
   "items": {
     "BODY": [
       {
-        "dropChance": 0.0,
+        "dropChance": 0.085,
         "enchantLevel": 0,
+        "stack": {},
         "weight": 100
       },
       {
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:leather_horse_armor"
         },
         "weight": 30
@@ -19,6 +21,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:iron_horse_armor"
         },
         "weight": 40
@@ -27,6 +30,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:golden_horse_armor"
         },
         "weight": 30
@@ -35,6 +39,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:diamond_horse_armor"
         },
         "weight": 20

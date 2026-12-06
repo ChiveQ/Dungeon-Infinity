@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:wooden_axe"
         },
         "weight": 100
@@ -14,6 +15,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:wooden_sword"
         },
         "weight": 100
@@ -22,6 +24,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:stone_sword"
         },
         "weight": 100
@@ -30,6 +33,7 @@
         "dropChance": 0.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:stone_shovel"
         },
         "weight": 200
@@ -38,6 +42,7 @@
         "dropChance": 0.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:stone_pickaxe"
         },
         "weight": 200
@@ -48,13 +53,15 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:shield"
         },
         "weight": 20
       },
       {
-        "dropChance": 0.0,
+        "dropChance": 0.085,
         "enchantLevel": 0,
+        "stack": {},
         "weight": 100
       }
     ]

@@ -14,15 +14,6 @@
       },
       {
         "cost": "minecraft:emerald",
-        "count": 8,
-        "limit": 64,
-        "result": {
-          "id": "golemdungeons:experience_capsule"
-        },
-        "weight": 200
-      },
-      {
-        "cost": "minecraft:emerald",
         "count": 4,
         "limit": 3,
         "result": {
@@ -31,6 +22,7 @@
               "potion": "minecraft:strong_healing"
             }
           },
+          "count": 1,
           "id": "minecraft:potion"
         },
         "weight": 50
@@ -45,6 +37,7 @@
               "potion": "minecraft:strong_healing"
             }
           },
+          "count": 1,
           "id": "minecraft:splash_potion"
         },
         "weight": 50
@@ -59,6 +52,7 @@
               "potion": "minecraft:regeneration"
             }
           },
+          "count": 1,
           "id": "minecraft:potion"
         },
         "weight": 50
@@ -73,6 +67,7 @@
               "potion": "minecraft:regeneration"
             }
           },
+          "count": 1,
           "id": "minecraft:splash_potion"
         },
         "weight": 50
@@ -82,6 +77,7 @@
         "count": 8,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:netherite_upgrade_smithing_template"
         },
         "weight": 100
@@ -93,6 +89,7 @@
         "count": 2,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:bow"
         },
         "weight": 200
@@ -102,6 +99,7 @@
         "count": 2,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:shield"
         },
         "weight": 200
@@ -111,6 +109,7 @@
         "count": 12,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:diamond_sword"
         },
         "weight": 200
@@ -120,6 +119,7 @@
         "count": 16,
         "limit": 2,
         "result": {
+          "count": 1,
           "id": "minecraft:trident"
         },
         "weight": 200
@@ -131,9 +131,12 @@
         "result": {
           "components": {
             "minecraft:stored_enchantments": {
-              "minecraft:infinity": 1
+              "levels": {
+                "minecraft:infinity": 1
+              }
             }
           },
+          "count": 1,
           "id": "minecraft:enchanted_book"
         },
         "weight": 100
@@ -145,9 +148,12 @@
         "result": {
           "components": {
             "minecraft:stored_enchantments": {
-              "minecraft:mending": 1
+              "levels": {
+                "minecraft:mending": 1
+              }
             }
           },
+          "count": 1,
           "id": "minecraft:enchanted_book"
         },
         "weight": 100
@@ -159,9 +165,12 @@
         "result": {
           "components": {
             "minecraft:stored_enchantments": {
-              "minecraft:protection": 4
+              "levels": {
+                "minecraft:protection": 4
+              }
             }
           },
+          "count": 1,
           "id": "minecraft:enchanted_book"
         },
         "weight": 100
@@ -173,6 +182,7 @@
         "count": 8,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "minecraft:diamond"
         },
         "weight": 100
@@ -184,6 +194,7 @@
         "count": 3,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "minecraft:golden_carrot"
         },
         "weight": 50
@@ -193,6 +204,7 @@
         "count": 3,
         "limit": 16,
         "result": {
+          "count": 1,
           "id": "minecraft:golden_apple"
         },
         "weight": 50
@@ -202,6 +214,7 @@
         "count": 12,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:enchanted_golden_apple"
         },
         "weight": 20
@@ -213,6 +226,7 @@
         "count": 6,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:netherite_mecha_bow"
         },
         "weight": 50
@@ -222,6 +236,7 @@
         "count": 32,
         "limit": 1,
         "result": {
+          "count": 1,
           "id": "modulargolems:beacon_boots"
         },
         "weight": 100
@@ -231,6 +246,7 @@
         "count": 64,
         "limit": 1,
         "result": {
+          "count": 1,
           "id": "modulargolems:sonic_cannon"
         },
         "weight": 100
@@ -240,6 +256,7 @@
         "count": 12,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:wind_spirit_helmet"
         },
         "weight": 50
@@ -249,6 +266,7 @@
         "count": 16,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:wind_spirit_chestplate"
         },
         "weight": 50
@@ -258,6 +276,7 @@
         "count": 10,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:wind_spirit_shinguard"
         },
         "weight": 50
@@ -279,6 +298,7 @@
         "count": 1,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "modulargolems:metal_golem_template"
         },
         "weight": 50
@@ -288,6 +308,7 @@
         "count": 4,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "modulargolems:empty_upgrade"
         },
         "weight": 25
@@ -307,6 +328,7 @@
         "count": 8,
         "limit": 8,
         "result": {
+          "count": 1,
           "id": "minecraft:shulker_shell"
         },
         "weight": 100
@@ -316,6 +338,7 @@
         "count": 8,
         "limit": 16,
         "result": {
+          "count": 1,
           "id": "minecraft:netherrack"
         },
         "weight": 100
@@ -337,6 +360,7 @@
         "count": 1,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "minecraft:iron_ingot"
         },
         "weight": 100
@@ -346,6 +370,7 @@
         "count": 4,
         "limit": 32,
         "result": {
+          "count": 1,
           "id": "minecraft:gold_ingot"
         },
         "weight": 100
@@ -355,6 +380,7 @@
         "count": 8,
         "limit": 16,
         "result": {
+          "count": 1,
           "id": "minecraft:netherite_scrap"
         },
         "weight": 100
@@ -416,6 +442,7 @@
         "count": 1,
         "limit": 8,
         "result": {
+          "count": 1,
           "id": "minecraft:diamond"
         },
         "weight": 100

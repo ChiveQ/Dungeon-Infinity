@@ -6,6 +6,7 @@
         "dropChance": 1.0,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "golemdungeons:sculk_golem_scythe"
         },
         "weight": 100

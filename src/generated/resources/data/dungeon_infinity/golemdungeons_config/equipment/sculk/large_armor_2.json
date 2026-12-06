@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:barbaric_vanguard_chestplate"
         },
         "weight": 100
@@ -16,6 +17,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:barbaric_vanguard_boots"
         },
         "weight": 100
@@ -26,6 +28,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:barbaric_vanguard_helmet"
         },
         "weight": 100
@@ -36,6 +39,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "modulargolems:barbaric_vanguard_shinguard"
         },
         "weight": 100

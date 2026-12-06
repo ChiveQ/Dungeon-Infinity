@@ -139,11 +139,15 @@
             {
               "components": {
                 "minecraft:can_break": {
-                  "blocks": [
-                    "minecraft:raw_copper_block",
-                    "minecraft:raw_iron_block",
-                    "minecraft:raw_gold_block",
-                    "minecraft:coal_block"
+                  "predicates": [
+                    {
+                      "blocks": [
+                        "minecraft:raw_copper_block",
+                        "minecraft:raw_iron_block",
+                        "minecraft:raw_gold_block",
+                        "minecraft:coal_block"
+                      ]
+                    }
                   ]
                 }
               },
@@ -170,7 +174,11 @@
             {
               "components": {
                 "minecraft:can_break": {
-                  "blocks": "minecraft:oak_log"
+                  "predicates": [
+                    {
+                      "blocks": "minecraft:oak_log"
+                    }
+                  ]
                 }
               },
               "function": "minecraft:set_components"
@@ -196,7 +204,11 @@
             {
               "components": {
                 "minecraft:can_break": {
-                  "blocks": "minecraft:clay"
+                  "predicates": [
+                    {
+                      "blocks": "minecraft:clay"
+                    }
+                  ]
                 }
               },
               "function": "minecraft:set_components"
@@ -222,7 +234,11 @@
             {
               "components": {
                 "minecraft:can_break": {
-                  "blocks": "minecraft:cobweb"
+                  "predicates": [
+                    {
+                      "blocks": "minecraft:cobweb"
+                    }
+                  ]
                 }
               },
               "function": "minecraft:set_components"

@@ -2,9 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "modulargolems:metal_golem_template",
-    "B": "minecraft:compass",
-    "C": "minecraft:copper_ingot"
+    "A": {
+      "item": "modulargolems:metal_golem_template"
+    },
+    "B": {
+      "item": "minecraft:compass"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
   },
   "pattern": [
     "C C",
@@ -12,6 +18,7 @@
     "C C"
   ],
   "result": {
+    "count": 1,
     "id": "dungeon_infinity:key_of_access"
   }
 }

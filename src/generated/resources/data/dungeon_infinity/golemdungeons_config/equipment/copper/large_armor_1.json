@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
+          "count": 1,
           "id": "modulargolems:roman_guard_chestplate"
         },
         "weight": 20
@@ -16,6 +17,7 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
+          "count": 1,
           "id": "modulargolems:roman_guard_helmet"
         },
         "weight": 20
@@ -26,6 +28,7 @@
         "dropChance": 0.085,
         "enchantLevel": 20,
         "stack": {
+          "count": 1,
           "id": "modulargolems:roman_guard_shinguard"
         },
         "weight": 20

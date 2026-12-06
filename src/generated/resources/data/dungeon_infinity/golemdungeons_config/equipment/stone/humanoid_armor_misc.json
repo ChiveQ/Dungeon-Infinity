@@ -3,22 +3,16 @@
   "items": {
     "CHEST": [
       {
-        "dropChance": 0.0,
-        "enchantLevel": 0,
-        "weight": 500
-      },
-      {
         "dropChance": 0.085,
         "enchantLevel": 0,
-        "stack": {
-          "id": "minecraft:copper_chestplate"
-        },
-        "weight": 100
+        "stack": {},
+        "weight": 500
       },
       {
         "dropChance": 1.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:iron_chestplate"
         },
         "weight": 40
@@ -27,6 +21,7 @@
         "dropChance": 0.085,
         "enchantLevel": 15,
         "stack": {
+          "count": 1,
           "id": "minecraft:golden_chestplate"
         },
         "weight": 20
@@ -34,22 +29,16 @@
     ],
     "FEET": [
       {
-        "dropChance": 0.0,
-        "enchantLevel": 0,
-        "weight": 500
-      },
-      {
         "dropChance": 0.085,
         "enchantLevel": 0,
-        "stack": {
-          "id": "minecraft:copper_boots"
-        },
-        "weight": 100
+        "stack": {},
+        "weight": 500
       },
       {
         "dropChance": 1.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:iron_boots"
         },
         "weight": 40
@@ -58,6 +47,7 @@
         "dropChance": 0.085,
         "enchantLevel": 15,
         "stack": {
+          "count": 1,
           "id": "minecraft:golden_boots"
         },
         "weight": 20
@@ -65,22 +55,16 @@
     ],
     "HEAD": [
       {
-        "dropChance": 0.0,
-        "enchantLevel": 0,
-        "weight": 500
-      },
-      {
         "dropChance": 0.085,
         "enchantLevel": 0,
-        "stack": {
-          "id": "minecraft:copper_helmet"
-        },
-        "weight": 100
+        "stack": {},
+        "weight": 500
       },
       {
         "dropChance": 1.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:iron_helmet"
         },
         "weight": 40
@@ -89,6 +73,7 @@
         "dropChance": 0.085,
         "enchantLevel": 15,
         "stack": {
+          "count": 1,
           "id": "minecraft:golden_helmet"
         },
         "weight": 20
@@ -96,22 +81,16 @@
     ],
     "LEGS": [
       {
-        "dropChance": 0.0,
-        "enchantLevel": 0,
-        "weight": 500
-      },
-      {
         "dropChance": 0.085,
         "enchantLevel": 0,
-        "stack": {
-          "id": "minecraft:copper_leggings"
-        },
-        "weight": 100
+        "stack": {},
+        "weight": 500
       },
       {
         "dropChance": 1.0,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:iron_leggings"
         },
         "weight": 40
@@ -120,6 +99,7 @@
         "dropChance": 0.085,
         "enchantLevel": 15,
         "stack": {
+          "count": 1,
           "id": "minecraft:golden_leggings"
         },
         "weight": 20

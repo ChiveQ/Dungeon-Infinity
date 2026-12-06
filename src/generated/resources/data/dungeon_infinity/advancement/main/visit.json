@@ -13,11 +13,12 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "dungeon_infinity:gui/advancements/backgrounds/main",
+    "background": "dungeon_infinity:textures/gui/advancements/backgrounds/main.png",
     "description": {
       "translate": "advancements.dungeon_infinity.main.visit.description"
     },
     "icon": {
+      "count": 1,
       "id": "dungeon_infinity:key_of_access"
     },
     "show_toast": false,

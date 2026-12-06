@@ -5,6 +5,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:fire_charge"
         },
         "weight": 50
@@ -13,6 +14,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:tnt"
         },
         "weight": 50
@@ -23,6 +25,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "modulargolems:flame_thrower"
         },
         "weight": 100
@@ -33,6 +36,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "modulargolems:beacon_cannon"
         },
         "weight": 100
@@ -47,10 +51,13 @@
         "stack": {
           "components": {
             "minecraft:enchantments": {
-              "minecraft:multishot": 1,
-              "minecraft:power": 5
+              "levels": {
+                "minecraft:multishot": 1,
+                "minecraft:power": 5
+              }
             }
           },
+          "count": 1,
           "id": "modulargolems:netherite_mecha_bow"
         },
         "weight": 100
@@ -61,6 +68,7 @@
         "dropChance": 0.085,
         "enchantLevel": 0,
         "stack": {
+          "count": 1,
           "id": "minecraft:arrow"
         },
         "weight": 100

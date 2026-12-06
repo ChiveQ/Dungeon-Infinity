@@ -17,6 +17,7 @@
       "translate": "advancements.dungeon_infinity.main.defeat_boss.description"
     },
     "icon": {
+      "count": 1,
       "id": "minecraft:chiseled_stone_bricks"
     },
     "title": {

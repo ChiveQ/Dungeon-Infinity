@@ -7,15 +7,6 @@
         "count": 1,
         "limit": 64,
         "result": {
-          "id": "golemdungeons:experience_pill"
-        },
-        "weight": 400
-      },
-      {
-        "cost": "minecraft:emerald",
-        "count": 1,
-        "limit": 64,
-        "result": {
           "count": 16,
           "id": "minecraft:arrow"
         },
@@ -31,6 +22,7 @@
               "potion": "minecraft:strong_healing"
             }
           },
+          "count": 1,
           "id": "minecraft:potion"
         },
         "weight": 100
@@ -45,6 +37,7 @@
               "potion": "minecraft:strong_healing"
             }
           },
+          "count": 1,
           "id": "minecraft:splash_potion"
         },
         "weight": 100
@@ -56,6 +49,7 @@
         "count": 2,
         "limit": 8,
         "result": {
+          "count": 1,
           "id": "minecraft:bow"
         },
         "weight": 200
@@ -65,6 +59,7 @@
         "count": 2,
         "limit": 8,
         "result": {
+          "count": 1,
           "id": "minecraft:shield"
         },
         "weight": 200
@@ -74,6 +69,7 @@
         "count": 1,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:stone_sword"
         },
         "weight": 200
@@ -83,6 +79,7 @@
         "count": 1,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:stone_axe"
         },
         "weight": 200
@@ -92,6 +89,7 @@
         "count": 12,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:diamond_sword"
         },
         "weight": 100
@@ -101,6 +99,7 @@
         "count": 16,
         "limit": 1,
         "result": {
+          "count": 1,
           "id": "minecraft:trident"
         },
         "weight": 100
@@ -112,9 +111,12 @@
         "result": {
           "components": {
             "minecraft:stored_enchantments": {
-              "minecraft:protection": 1
+              "levels": {
+                "minecraft:protection": 1
+              }
             }
           },
+          "count": 1,
           "id": "minecraft:enchanted_book"
         },
         "weight": 100
@@ -126,9 +128,12 @@
         "result": {
           "components": {
             "minecraft:stored_enchantments": {
-              "minecraft:infinity": 1
+              "levels": {
+                "minecraft:infinity": 1
+              }
             }
           },
+          "count": 1,
           "id": "minecraft:enchanted_book"
         },
         "weight": 100
@@ -170,6 +175,7 @@
         "count": 3,
         "limit": 16,
         "result": {
+          "count": 1,
           "id": "minecraft:golden_carrot"
         },
         "weight": 50
@@ -179,6 +185,7 @@
         "count": 24,
         "limit": 1,
         "result": {
+          "count": 1,
           "id": "minecraft:golden_apple"
         },
         "weight": 50
@@ -190,6 +197,7 @@
         "count": 10,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:iron_mecha_bow"
         },
         "weight": 100
@@ -199,6 +207,7 @@
         "count": 3,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:iron_golem_spear"
         },
         "weight": 50
@@ -208,6 +217,7 @@
         "count": 4,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:iron_golem_axe"
         },
         "weight": 50
@@ -217,6 +227,7 @@
         "count": 5,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:iron_golem_sword"
         },
         "weight": 50
@@ -226,6 +237,7 @@
         "count": 24,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:roman_guard_helmet"
         },
         "weight": 100
@@ -235,6 +247,7 @@
         "count": 32,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:roman_guard_chestplate"
         },
         "weight": 100
@@ -244,6 +257,7 @@
         "count": 16,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "modulargolems:roman_guard_shinguard"
         },
         "weight": 100
@@ -265,6 +279,7 @@
         "count": 1,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "modulargolems:metal_golem_template"
         },
         "weight": 100
@@ -274,6 +289,7 @@
         "count": 4,
         "limit": 64,
         "result": {
+          "count": 1,
           "id": "modulargolems:empty_upgrade"
         },
         "weight": 100
@@ -303,6 +319,7 @@
         "count": 8,
         "limit": 4,
         "result": {
+          "count": 1,
           "id": "minecraft:shulker_shell"
         },
         "weight": 100
@@ -324,6 +341,7 @@
         "count": 1,
         "limit": 32,
         "result": {
+          "count": 1,
           "id": "minecraft:iron_ingot"
         },
         "weight": 100
@@ -333,6 +351,7 @@
         "count": 4,
         "limit": 8,
         "result": {
+          "count": 1,
           "id": "minecraft:gold_ingot"
         },
         "weight": 100
@@ -342,6 +361,7 @@
         "count": 8,
         "limit": 16,
         "result": {
+          "count": 1,
           "id": "minecraft:diamond"
         },
         "weight": 500

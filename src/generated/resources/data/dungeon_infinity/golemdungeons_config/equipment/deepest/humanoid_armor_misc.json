@@ -6,6 +6,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "minecraft:netherite_chestplate"
         },
         "weight": 50
@@ -16,6 +17,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "minecraft:netherite_boots"
         },
         "weight": 50
@@ -26,6 +28,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "minecraft:netherite_helmet"
         },
         "weight": 50
@@ -36,6 +39,7 @@
         "dropChance": 0.085,
         "enchantLevel": 30,
         "stack": {
+          "count": 1,
           "id": "minecraft:netherite_leggings"
         },
         "weight": 50

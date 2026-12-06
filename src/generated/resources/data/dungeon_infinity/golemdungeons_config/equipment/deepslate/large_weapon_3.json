@@ -6,6 +6,7 @@
         "dropChance": 1.0,
         "enchantLevel": 20,
         "stack": {
+          "count": 1,
           "id": "golemdungeons:flame_sword"
         },
         "weight": 50
